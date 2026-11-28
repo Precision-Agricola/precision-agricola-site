@@ -5,6 +5,7 @@
 // src/components/biofabrica/. Mismo título, descripción, H1 y textos.
 import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import MetaPixel from '../components/site/MetaPixel.astro';
 import marcado from '../components/biofabrica/marcado.html?raw';
 import '../components/biofabrica/biofabrica.css';
 import { cotizador } from '../data/cotizador';
@@ -38,6 +39,7 @@ const html = marcado
   .replace('__EQ_SRCSET__', `${chico.src} 283w, ${grande.src} 485w`);
 ---
 <BaseLayout title={title} description={description} image={og.src} bare>
+  <MetaPixel slot="head" />
   <link slot="head" rel="stylesheet" href="https://cdn-uicons.flaticon.com/4.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
   <Fragment set:html={html} />
 </BaseLayout>

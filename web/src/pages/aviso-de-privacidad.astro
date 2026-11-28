@@ -1,0 +1,79 @@
+---
+// Aviso de privacidad (issue #65). Cubre los formularios de leads, el Meta
+// Pixel y la analítica web. Lo enlazan el pie y las páginas sin pie (bare).
+// Antes de publicarlo en www, Eduardo revisa la razón social y el domicilio:
+// solo se usaron los datos de contacto que ya están en el repo (#40).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import { CORREO, TELEFONO, TELEFONO_HREF, UBICACION } from '../components/contacto/datos';
+
+const title = 'Aviso de privacidad | Precisión Agrícola';
+const description = 'Cómo Precisión Agrícola usa los datos que dejas en sus formularios de diagnóstico y cotización, y las cookies del Meta Pixel y la analítica web.';
+const actualizado = '28 de noviembre de 2026';
+---
+<BaseLayout {title} {description} navSolid>
+  <Section width="narrow" reveal={false} class="pt-36 md:pt-40">
+    <h1 class="font-display text-3xl font-extrabold md:text-4xl">Aviso de privacidad</h1>
+    <p class="mt-3 text-sm text-bosque/70">Última actualización: {actualizado}</p>
+
+    <div class="mt-10 space-y-8 leading-relaxed [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6 [&_a]:underline">
+      <section>
+        <h2>Quién es responsable de tus datos</h2>
+        <p class="mt-3">Precisión Agrícola, con domicilio en {UBICACION}, es responsable del uso y la protección de tus datos personales, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares. Para cualquier asunto de privacidad, escríbenos a <a href={`mailto:${CORREO}`}>{CORREO}</a> o llámanos al <a href={TELEFONO_HREF}>{TELEFONO}</a>.</p>
+      </section>
+
+      <section>
+        <h2>Qué datos recabamos</h2>
+        <p class="mt-3">Cuando llenas el diagnóstico o pides una cotización en /biofabrica, /biorreactores o /kit-biorreactor, nos das:</p>
+        <ul class="mt-3">
+          <li>Nombre, correo electrónico y teléfono o WhatsApp.</li>
+          <li>Nombre del rancho y ubicación.</li>
+          <li>Datos de tu operación: cultivo, superficie, problemas en el suelo o la raíz, uso y gasto en microorganismos e interés de compra.</li>
+          <li>La página desde la que nos escribes y, si llegaste por un anuncio o enlace de campaña, el nombre de esa campaña.</li>
+        </ul>
+        <p class="mt-3">No te pedimos datos sensibles ni datos financieros.</p>
+      </section>
+
+      <section>
+        <h2>Para qué los usamos</h2>
+        <p class="mt-3">Finalidades necesarias para atender tu solicitud:</p>
+        <ul class="mt-3">
+          <li>Contactarte para darte el diagnóstico, la cotización o la visita que pediste.</li>
+          <li>Preparar la propuesta técnica y comercial de biorreactores, biofábricas, bioinsumos o servicios con drones.</li>
+        </ul>
+        <p class="mt-3">Finalidades adicionales, que puedes rechazar sin que eso afecte tu solicitud:</p>
+        <ul class="mt-3">
+          <li>Enviarte información de productos, promociones o eventos por correo o WhatsApp.</li>
+          <li>Medir qué páginas y campañas funcionan para mejorar el sitio y nuestra publicidad.</li>
+        </ul>
+        <p class="mt-3">Si no quieres que usemos tus datos para las finalidades adicionales, escríbenos a <a href={`mailto:${CORREO}`}>{CORREO}</a>.</p>
+      </section>
+
+      <section>
+        <h2>Cookies, Meta Pixel y analítica web</h2>
+        <p class="mt-3">El sitio usa cookies y tecnologías parecidas de terceros:</p>
+        <ul class="mt-3">
+          <li><strong>Meta Pixel</strong> (Meta Platforms): registra visitas a las páginas de producto y el envío de formularios, para medir y mostrar anuncios en Facebook e Instagram.</li>
+          <li><strong>Analítica web</strong> (Google Analytics): cuenta visitas, páginas vistas, fuente de llegada, tipo de dispositivo y región aproximada, para saber cómo se usa el sitio.</li>
+          <li>Los videos y presentaciones incrustados (YouTube y Canva) pueden dejar sus propias cookies cuando los reproduces.</li>
+        </ul>
+        <p class="mt-3">Estas herramientas no reciben tu nombre, correo ni teléfono del formulario. Puedes bloquear o borrar las cookies desde la configuración de tu navegador, y ajustar los anuncios que ves en la configuración de tu cuenta de Meta; el sitio sigue funcionando sin ellas.</p>
+      </section>
+
+      <section>
+        <h2>Con quién compartimos tus datos</h2>
+        <p class="mt-3">Tus respuestas se guardan en Google Forms y Google Sheets, que usamos como proveedor para administrar las solicitudes. No vendemos ni rentamos tus datos. Solo los compartiríamos sin tu consentimiento en los casos que permite la ley, por ejemplo, por requerimiento de una autoridad.</p>
+      </section>
+
+      <section>
+        <h2>Tus derechos (ARCO) y cómo revocar tu consentimiento</h2>
+        <p class="mt-3">Puedes pedir el acceso, la rectificación, la cancelación de tus datos u oponerte a su uso, y también revocar tu consentimiento. Escríbenos a <a href={`mailto:${CORREO}`}>{CORREO}</a> con tu nombre, el correo o teléfono con que te registraste y qué quieres hacer. Te respondemos en un plazo máximo de 20 días hábiles.</p>
+      </section>
+
+      <section>
+        <h2>Cambios a este aviso</h2>
+        <p class="mt-3">Si cambiamos este aviso, publicaremos la versión nueva en esta misma página con su fecha de actualización.</p>
+      </section>
+    </div>
+  </Section>
+</BaseLayout>

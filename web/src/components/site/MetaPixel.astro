@@ -1,5 +1,6 @@
 ---
-// Meta Pixel (PageView) para las páginas de producto y el embudo.
+// Meta Pixel (PageView) para las páginas de producto y el embudo, incluido
+// /biofabrica, donde diagnostico.js manda los eventos de cada paso.
 // Va en el slot head del layout:
 //   <MetaPixel slot="head" />
 // El evento Lead lo dispara registrarLead() de src/scripts/enviar-lead.ts al
@@ -12,13 +13,17 @@ const { leadRespaldo = false } = Astro.props;
 const id = '5389193441304738';
 ---
 <script is:inline define:vars={{ id, leadRespaldo }}>
+  // Stub oficial de Meta: fbq existe desde el inicio y encola los eventos.
+  // fbevents.js (~900 ms de CPU en móvil) se pide después de `load` y en un
+  // momento ocioso, para no bloquear el render (issue #65).
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};
   if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  n.queue=[];t=function(){s=b.createElement(e);s.async=!0;s.src=v;
+  b.head.appendChild(s)};
+  var o=function(){(f.requestIdleCallback||setTimeout)(t,{timeout:3000})};
+  if(b.readyState==='complete')o();else f.addEventListener('load',o,{once:true})}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', id);
   fbq('track', 'PageView');

@@ -1,6 +1,6 @@
 <noscript><p style="max-width:46rem;margin:1rem auto;padding:1rem">El cálculo interactivo necesita JavaScript. Puedes consultar la <a href="/kit-biorreactor" style="color:#7ed957">ficha del equipo</a> o <a href="/contacto" style="color:#7ed957">contactarnos para una cotización</a>.</p></noscript>
 
-<div class="app" x-cloak
+<div class="app"
      x-data="diagnostico()" __DATA__>
 
     <header class="barra">
@@ -16,23 +16,27 @@
     <main class="escena">
 
         <!-- ══ 0 · Gancho ══════════════════════════════ -->
-        <template x-if="paso === 0">
+        <!-- Paso 0 con x-show y no con x-if (#64): así sale en el HTML y se
+             pinta antes de que cargue Alpine (es el LCP de la página), sin la animación
+             surge, que lo dejaba en opacidad 0.
+             Los demás pasos siguen con x-if. -->
+        <div x-show="paso === 0">
             <div>
-                <p class="paso-n surge">Diagnóstico en 1 minuto</p>
-                <h2 class="pregunta surge surge-1">
+                <p class="paso-n">Diagnóstico en 1 minuto</p>
+                <h2 class="pregunta">
                     ¿Comprar por litro o producir en tu rancho?
                 </h2>
-                <p class="apoyo surge surge-2">
+                <p class="apoyo">
                     Compara las dos opciones con los datos de tu operación. El diagnóstico
                     considera tu cultivo y superficie para orientar una propuesta de equipo
                     o de microorganismos por litro.
                 </p>
                 <!-- Prueba de que el equipo existe. Va antes del botón porque
                      el visitante viene de un anuncio y no sabe quiénes somos. -->
-                <figure class="gancho-equipo surge surge-3">
+                <figure class="gancho-equipo">
                     <img src="__EQ_SRC__" srcset="__EQ_SRCSET__"
                          sizes="(max-width: 420px) 42vw, 180px"
-                         width="283" height="700" decoding="async"
+                         width="283" height="700" fetchpriority="high"
                          alt="Biofábrica 2.0: biorreactor agrícola de 190 litros en acero inoxidable">
                     <figcaption>
                         <span class="marca-equipo">Biofábrica 2.0</span>
@@ -51,7 +55,7 @@
                      llamaban a ir(1): la 'via' que elegian no se leia en
                      ninguna parte. La eleccion de verdad esta al final del
                      paso 6, cuando ya hay numeros que la sostengan. -->
-                <div class="surge surge-3 arranque">
+                <div class="arranque">
                     <p class="modalidades">
                         <span class="modalidad"><i class="fi fi-rr-jug" aria-hidden="true"></i>Te vendemos por litro</span>
                         <span class="modalidad"><i class="fi fi-rr-flask" aria-hidden="true"></i>o el equipo para producirlos</span>
@@ -60,7 +64,7 @@
                     <p class="arranque-pie">Con tus números te decimos cuál de las dos te sale mejor.</p>
                 </div>
             </div>
-        </template>
+        </div>
 
         <!-- ══ 1 · Problema ════════════════════════════ -->
         <template x-if="paso === 1">

@@ -7,6 +7,7 @@ import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import marcado from '../components/biofabrica/marcado.html?raw';
 import '../components/biofabrica/biofabrica.css';
+import '../components/biofabrica/iconos.css';
 import { cotizador } from '../data/cotizador';
 import logo from '../assets/brand/logo-oscuro.png';
 import equipo from '../assets/biofabrica/biofabrica-2.webp';
@@ -38,7 +39,6 @@ const html = marcado
   .replace('__EQ_SRCSET__', `${chico.src} 283w, ${grande.src} 485w`);
 ---
 <BaseLayout title={title} description={description} image={og.src} bare>
-  <link slot="head" rel="stylesheet" href="https://cdn-uicons.flaticon.com/4.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
   <Fragment set:html={html} />
 </BaseLayout>
 

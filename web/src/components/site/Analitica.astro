@@ -1,0 +1,27 @@
+---
+// Analítica web (GA4) de todas las páginas, salvo /ui-kit (issue #65).
+// La pone BaseLayout; una página la apaga con <BaseLayout analitica={false}>.
+//
+// El ID de medición es público (viaja en el HTML) y vive solo aquí. Mientras
+// esté vacío no se carga nada. gtag.js se pide después de `load` y en un
+// momento ocioso, para no competir con el render ni con el LCP. Antes de eso,
+// window.gtag ya existe y encola los eventos (diagnostico.js los manda solos).
+const GA4_ID = '';
+---
+{GA4_ID && (
+  <script is:inline define:vars={{ id: GA4_ID }}>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', id);
+    (function (cargar) {
+      var ocioso = function () { (window.requestIdleCallback || setTimeout)(cargar, { timeout: 3000 }); };
+      if (document.readyState === 'complete') ocioso(); else addEventListener('load', ocioso, { once: true });
+    })(function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      document.head.appendChild(s);
+    });
+  </script>
+)}

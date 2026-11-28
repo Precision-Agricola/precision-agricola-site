@@ -7,6 +7,7 @@ import fondo from '../assets/kit/main_bg.jpg';
 import logo from '../assets/kit/logo-pa.png';
 import letras from '../assets/kit/pa_letras_logo.png';
 import og from '../assets/kit/tunnels_berries_og.jpg';
+import portada from '../assets/kit/campo.jpg';
 const title = "Kit Biorreactor Agrícola | Ficha Técnica y Diagnóstico — Precisión Agrícola";
 const description = "Ficha técnica completa del Kit Biorreactor de Precisión Agrícola: especificaciones del equipo, consorcios microbianos, videos demostrativos y diagnóstico gratuito para tu operación.";
 const jsonLd = {
@@ -41,7 +42,6 @@ try {
 <BaseLayout {title} {description} image={og.src} {jsonLd} bare>
   <MetaPixel slot="head" />
   <Fragment slot="head">
-    <link rel="preconnect" href="https://www.canva.com" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Túneles de cultivo de berries en una unidad de producción agrícola" />
@@ -154,11 +154,20 @@ try {
                 </a>
             </div>
 
-            <!-- La proporción se fija en cada despliegue. -->
-            <div class="canva-ratio" style={`padding-top: ${canvaRatio}%`}>
-                <iframe src={`${canvaView}?embed`} loading="lazy"
-                        allowfullscreen allow="fullscreen"
-                        title="Ficha técnica del Kit Biorreactor — Precisión Agrícola"></iframe>
+            <!-- Fachada (#62): Canva y los videos de YouTube que trae dentro
+                 cuestan ~16 s de CPU en móvil y dejan cookies de terceros.
+                 El iframe se inserta solo cuando el visitante lo pide; al
+                 abrirse, el alto pasa a la proporción fijada en el despliegue. -->
+            <div class="canva-ratio" id="ficha-canva" data-ratio={canvaRatio}>
+                <button type="button" class="canva-fachada" id="ficha-abrir"
+                        data-src={`${canvaView}?embed`}
+                        aria-label="Abrir la ficha técnica del Kit Biorreactor con sus videos">
+                    <Picture src={portada} alt="" widths={[480, 800, 1200, 1600]} sizes="(min-width: 900px) 900px, 100vw" class="canva-poster" />
+                    <span class="canva-play">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+                        Ver la ficha técnica y los videos
+                    </span>
+                </button>
             </div>
         </div>
 
@@ -343,8 +352,21 @@ try {
         .ficha-expand:hover { background: #82d455; color: var(--color-bosque); transform: translateY(-1px); }
 
         /* El alto se reserva con el porcentaje calculado desde Canva */
-        .canva-ratio { position: relative; width: 100%; height: 0; overflow: hidden; background: #0f1f16; }
-        .canva-ratio iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+        .canva-ratio { position: relative; width: 100%; height: 0; padding-top: 62.5%; overflow: hidden; background: #0f1f16; }
+        .canva-ratio :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+        .canva-fachada { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #0f1f16; }
+        .canva-fachada :global(picture), .canva-fachada :global(img) { display: block; width: 100%; height: 100%; }
+        .canva-fachada :global(img) { object-fit: cover; opacity: .55; transition: opacity .2s; }
+        .canva-fachada:hover :global(img), .canva-fachada:focus-visible :global(img) { opacity: .7; }
+        .canva-fachada:focus-visible { outline: 3px solid var(--color-lima); outline-offset: -3px; }
+        .canva-play {
+            position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+            display: inline-flex; align-items: center; gap: .6rem; white-space: nowrap;
+            font-family: var(--font-display); font-weight: 700; font-size: clamp(.85rem, 2.4vw, 1.05rem);
+            color: var(--color-bosque); background: var(--color-lima);
+            padding: .85rem 1.3rem; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.35);
+        }
+        .canva-play svg { width: 1.2em; height: 1.2em; }
 
         .ficha-note {
             max-width: 900px; margin: 1rem auto 0;
@@ -427,4 +449,19 @@ try {
   }, { passive: true });
   window.addEventListener('resize', paint);
   paint();
+
+  // Fachada de Canva (#62): el iframe entra solo con el clic.
+  const ficha = document.getElementById('ficha-canva');
+  document.getElementById('ficha-abrir')?.addEventListener('click', (e) => {
+    const boton = e.currentTarget as HTMLButtonElement;
+    const iframe = document.createElement('iframe');
+    iframe.src = boton.dataset.src!;
+    iframe.title = 'Ficha técnica del Kit Biorreactor — Precisión Agrícola';
+    iframe.allow = 'fullscreen; autoplay';
+    iframe.allowFullscreen = true;
+    if (ficha) ficha.style.paddingTop = `${ficha.dataset.ratio}%`;
+    boton.replaceWith(iframe);
+    iframe.focus();
+    paint();
+  }, { once: true });
 </script>

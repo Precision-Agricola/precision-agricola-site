@@ -41,14 +41,14 @@ export function diagnostico() {
             litro:      f(d.precio, 150),
             lote:       f(d.precioLote, 24000),
             dosis:      f(d.dosis, 4),
-            litrosLote: f(d.litrosLote, 200),
+            litrosLote: f(d.litrosLote, 180),
             referencia: f(d.referencia, 900),
-            reactor:    f(d.reactor, 30000),
+            reactor:    f(d.reactor, 149000),
             monitoreo:  f(d.monitoreo, 49000)
         };
     })();
 
-    const P_REACTOR   = CFG.reactor;   // era 149000, ahora del backend   // biorreactor 190 L acero inoxidable
+    const P_REACTOR   = CFG.reactor;   // biorreactor 190 L acero inoxidable (COT 353), de src/data/cotizador.ts
     const P_MONITOREO = CFG.monitoreo;
 
     /* El lote vuelve a 180 L: es lo que cabe en un tanque de 190 dejando
@@ -78,9 +78,9 @@ export function diagnostico() {
 
     /* Precios de la COT 353. El catalogo lo actualizo Raul en b519f00 y
        trajo dos cepas que esa cotizacion no incluye: pumilus y safensis.
-       Quedan al mismo precio que los otros dos Bacillus del catalogo,
-       que es lo unico que se puede sostener con lo que hay. VENTAS DEBE
-       CONFIRMARLOS antes de publicar. */
+       Quedan al mismo precio que los otros dos Bacillus del catalogo, que es
+       lo mas coherente con lo que hay. La pagina presenta el total como
+       estimado: el precio final se confirma en la cotizacion. */
     const CEPAS = [
         { id:'subtilis',      precio:29850, nombre:'Bacillus subtilis',       rol:'Biofungicida y enraizamiento activo', desc:'Destruye paredes celulares de hongos patógenos como Fusarium y Rhizoctonia. También sintetiza hormonas que estimulan un crecimiento radicular vigoroso.' },
         { id:'thuringiensis', precio:29850, nombre:'Bacillus thuringiensis',  rol:'Biocontrol de plagas',                 desc:'Insecticida biológico contra larvas y orugas. Controla plagas sin dejar residuos químicos, ideal para agricultura de exportación.' },

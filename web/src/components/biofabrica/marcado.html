@@ -230,7 +230,7 @@
                         <span class="ico"><i class="fi fi-rr-chart-histogram" aria-hidden="true"></i></span>
                         <p>Por hectárea son <strong x-text="mxn(gastoHaAnual)"></strong> al año.
                            En tus <strong x-text="ha + ' ha'"></strong>, son <strong x-text="mxn(gastoAnual)"></strong>.
-                           Produciéndolo on farm, baja a <strong x-text="mxn(costoOnFarmAnual)"></strong>.</p>
+                           <span x-html="textoProducirAnual"></span></p>
                     </div>
                 </template>
 
@@ -273,7 +273,7 @@
                                 <span class="por-ha" x-text="mxn(comprarPorHa)"></span>
                                 <span class="por-ha-u">por hectárea</span>
                                 <span class="monto" x-text="mxn(comprarTotal)"></span>
-                                <span class="detalle" x-text="num(litrosAplicacion) + ' L, justo lo que ocupas'"></span>
+                                <span class="detalle" x-text="'por aplicación · ' + num(litrosAplicacion) + ' L, justo lo que ocupas'"></span>
                                 <span class="sello">Te conviene</span>
                             </div>
                             <div class="opcion" :class="{ gana: convieneProducir }">
@@ -281,7 +281,7 @@
                                 <span class="por-ha" x-text="mxn(producirPorHa)"></span>
                                 <span class="por-ha-u">por hectárea</span>
                                 <span class="monto" x-text="mxn(producirTotal)"></span>
-                                <span class="detalle" x-text="num(tandas) + (tandas === 1 ? ' tanda de ' : ' tandas de ') + num(loteLitros) + ' L'"></span>
+                                <span class="detalle" x-text="'por aplicación · ' + num(tandas) + (tandas === 1 ? ' tanda de ' : ' tandas de ') + num(loteLitros) + ' L'"></span>
                                 <span class="sello">Te conviene</span>
                             </div>
                         </div>
@@ -310,11 +310,11 @@
                     <div class="metricas surge surge-1">
                         <div class="metrica">
                             <span class="v" x-text="mxn(ahorroHaAnual)"></span>
-                            <span class="l">ahorro por ha al año</span>
+                            <span class="l">ahorro por ha al año contra comprar litros terminados</span>
                         </div>
                         <div class="metrica">
                             <span class="v" x-text="mxn(ahorroAnual)"></span>
-                            <span class="l">ahorro total al año</span>
+                            <span class="l">ahorro total al año contra comprar litros terminados</span>
                         </div>
                         <div class="metrica ancha">
                             <span class="v" x-text="palanca === 'litros' ? litrosMes + ' L' : mesesTxt"></span>
@@ -491,7 +491,7 @@
                     <button type="submit" class="btn" :disabled="enviando">
                         <span x-text="enviando ? 'Enviando…' : (vengoDe === 8 ? 'Recibir cotización de mi equipo' : veredicto.cta)"></span>
                     </button>
-                    <p class="legal">Usamos tus datos solo para contactarte sobre esta cotización.</p>
+                    <p class="legal">Usamos tus datos solo para contactarte sobre esta cotización. Consulta el <a href="/aviso-de-privacidad">aviso de privacidad</a>.</p>
                 </form>
             </div>
         </template>

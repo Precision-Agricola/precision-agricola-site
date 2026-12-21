@@ -538,7 +538,27 @@ export function diagnostico() {
             return Math.round((this.comprarPorHa - this.mejorPorHa) * this.mesesGasto);
         },
         get ahorroAnual() { return Math.round(this.ahorroHaAnual * this.ha); },
-        get costoOnFarmAnual() { return Math.round(this.mejorPorHa * this.mesesGasto * this.ha); },
+        /* Lo que costaria producirlo en el rancho, en paquetes de insumos y
+           sin contar el equipo, con las tandas reales que pide su superficie.
+           Antes se usaba el mejor de los dos caminos y la frase decia "baja a"
+           aunque el numero fuera mayor que el gasto declarado (o fuera el
+           precio de comprar litros, no de producirlos). */
+        get costoProducirAnual() { return Math.round(this.producirTotal * this.mesesGasto); },
+        /* El gasto declarado solo es comparable si es en microorganismos:
+           quien usa quimicos reporta fungicidas y fertilizantes. */
+        get gastoComparable() { return this.practica !== 'quimicos' && this.practica !== null; },
+        get textoProducirAnual() {
+            const total = this.mxn(this.costoProducirAnual);
+            const tandas = this.num(this.tandas) + (this.tandas === 1 ? ' tanda' : ' tandas') + ' por aplicación';
+            if (!this.gastoComparable) {
+                return 'Producir tus microorganismos on farm costaría <strong>' + total +
+                    '</strong> al año en insumos (' + tandas + ', sin contar el equipo).';
+            }
+            const dif = this.costoProducirAnual - this.gastoAnual;
+            const verbo = dif < 0 ? 'bajaría a' : (dif > 0 ? 'subiría a' : 'quedaría en');
+            return 'Produciéndolo on farm, ese gasto ' + verbo + ' <strong>' + total +
+                '</strong> al año en insumos (' + tandas + ', sin contar el equipo).';
+        },
         get litrosMes()   { return Math.round((this.gasto * this.ha) / VENTA_LITRO); },
         cepaPorId(id) { return CEPAS.find(c => c.id === id) || null; },
         get precioCepas() {

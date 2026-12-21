@@ -2,25 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Picture from '../components/ui/Picture.astro';
 import MetaPixel from '../components/site/MetaPixel.astro';
+import { migas } from '../data/migas';
 import Diagnostico from '../components/biorreactores/Diagnostico.astro';
 import fondo from '../assets/kit/main_bg.jpg';
 import logo from '../assets/kit/logo-pa.png';
 import letras from '../assets/kit/pa_letras_logo.png';
 import og from '../assets/kit/tunnels_berries_og.jpg';
 import portada from '../assets/kit/campo.jpg';
-const title = "Kit Biorreactor Agrícola | Ficha Técnica y Diagnóstico — Precisión Agrícola";
-const description = "Ficha técnica completa del Kit Biorreactor de Precisión Agrícola: especificaciones del equipo, consorcios microbianos, videos demostrativos y diagnóstico gratuito para tu operación.";
-const jsonLd = {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "name": "Kit Biorreactor Agrícola",
-        "description": "Sistema de biofábrica on-farm para producir consorcios microbianos vivos directamente en la unidad de producción agrícola: biorreactor en acero inoxidable, cepas madre aisladas, medios de cultivo selectivos y kit de esterilización.",
-        "image": "https://www.precisionagricola.com/themes/precision-agricola/assets/images/bioreactors/tunnels_berries_og.jpg",
-        "brand": { "@type": "Brand", "name": "Precisión Agrícola" },
-        "category": "Equipo agrícola biotecnológico",
-        "countryOfOrigin": { "@type": "Country", "name": "México" },
-        "url": "https://www.precisionagricola.com/kit-biorreactor"
-    };
+const title = "Kit biorreactor agrícola: ficha técnica | Precisión Agrícola";
+const description = "Ficha técnica del kit biorreactor agrícola: equipo, consorcios microbianos, videos demostrativos y diagnóstico gratuito para tu rancho.";
+// Sin Product: Google lo marca como inválido si no trae precio, reseñas ni
+// calificación, y el precio se cotiza con cada cliente.
+const jsonLd = migas([['Biorreactores', '/biorreactores'], ['Kit biorreactor', '/kit-biorreactor']]);
 const canvaView = 'https://www.canva.com/design/DAHGMeBROQs/29SW5kizCSmEC7-jEy9HPw/view';
 // La proporción se fija en cada despliegue; no se consulta desde el navegador.
 let canvaRatio = 900;

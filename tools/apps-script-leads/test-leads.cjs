@@ -139,3 +139,15 @@ test('marcarVenta reconoce el monitoreo guardado como «Sí»', () => {
   const src = fs.readFileSync(`${__dirname}/src/Código.js`, 'utf8');
   assert.match(src, /\/\^s\[ií\]\$\/i\.test\(String\(v\('Monitoreo'\)\)\)/);
 });
+test('la campaña del anuncio llega a Notas desde el formulario y desde el embudo', () => {
+  const h = ['Marca temporal', 'Nombre Completo', 'Correo', 'WhatsApp', 'Rancho', 'Ubicación', 'Cultivo Principal', 'Superficie total', 'principal problema', 'Cuánto inviertes', '¿Deseas adquirir un Biofabrica?', '¿Cuentas con presupuesto?'];
+  const fila = ['2026-12-21', 'Ejemplo ficticio', 'ejemplo@example.invalid', '3300000000', 'Prueba', 'Zapopan, Jalisco', 'Aguacate', '11 a 50 ha', 'Suelo', '500', 'Programar una visita | PÁGINA: landing | CAMPAÑA: utm_source=google, utm_campaign=prueba, gclid=abc', 'Sí'];
+  const r = Object.fromEntries(ctx.construirLead_(fila, h, 'x').map((v, i) => [columnas[i], v]));
+  assert.equal(r.Origen, 'Formulario /biorreactores');
+  assert.equal(r.Ruta, 'Diagnóstico en campo');
+  assert.match(r.Notas, /Campaña: utm_source=google, utm_campaign=prueba, gclid=abc/);
+  const embudo = lead('RUTA SOLICITADA: equipo | Superficie: 20 ha | CAMPAÑA: utm_source=facebook, fbclid=xyz');
+  assert.equal(embudo.Origen, 'Embudo /biofabrica');
+  assert.match(embudo.Notas, /Campaña: utm_source=facebook, fbclid=xyz/);
+  assert.doesNotMatch(lead('RUTA SOLICITADA: equipo | Superficie: 20 ha').Notas, /Campaña/);
+});

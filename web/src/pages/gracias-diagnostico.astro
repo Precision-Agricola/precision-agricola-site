@@ -2,7 +2,9 @@
 // /gracias-diagnostico: destino tras enviar el diagnóstico (noindex).
 // Portada de themes/precision-agricola/pages/gracias-diagnostico.htm con el
 // mismo título, descripción, texto y enlace de WhatsApp. Sin barra ni pie,
-// como el original, y con el evento Lead de respaldo del Meta Pixel.
+// como el original. El evento Lead lo manda cada formulario al enviar, no
+// esta página: así no cuentan como lead las visitas directas ni los bots que
+// caen aquí por el honeypot de /biofabrica.
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MetaPixel from '../components/site/MetaPixel.astro';
@@ -14,7 +16,7 @@ const whatsapp = 'https://wa.me/523311174441?text=Hola%2C%20acabo%20de%20complet
 const year = new Date().getFullYear();
 ---
 <BaseLayout title={title} description={description} noindex bare>
-  <MetaPixel slot="head" leadRespaldo />
+  <MetaPixel slot="head" />
   <section class="flex min-h-[calc(100svh-5rem)] items-center justify-center bg-brote px-6 py-20">
     <div class="max-w-lg text-center">
       <div class="pa-gracias-in mx-auto mb-8 flex size-20 items-center justify-center rounded-full bg-lima/15" style="--i: 0">

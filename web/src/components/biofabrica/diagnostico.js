@@ -3,7 +3,7 @@
 // el envío, que ahora usa enviarLead(). Los precios llegan por atributos data-
 // desde src/data/cotizador.ts. Antes de tocar precios, cepas o el mapeo de
 // leads, lee la skill diagnostico.
-import { enviarLead } from '../../scripts/enviar-lead';
+import { enviarLead, registrarLead } from '../../scripts/enviar-lead';
 
 /**
  * Medición del embudo.
@@ -905,6 +905,7 @@ export function diagnostico() {
             .then(() => {
                 medir('lead', { palanca: this.palanca, ruta: this.rutaSolicitada, total: this.precioConfig,
                                 financiamiento: this.quiereFinanciamiento ? 1 : 0 });
+                registrarLead('biofabrica');
                 window.location.href = '/gracias-diagnostico';
             })
             .catch(() => { this.enviando = false; this.errorEnvio = true; });

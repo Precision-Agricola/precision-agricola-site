@@ -16,7 +16,27 @@
 
 const tipo = { 'Content-Type': 'application/x-www-form-urlencoded' };
 
+// Campo del Form que ya lleva «¿Qué deseas hacer?» o el resumen del embudo.
+// Es de respuesta corta y el Apps Script lo parte por «|».
+const CAMPO_RESUMEN = 'entry.1073422398';
+
+// Campaña que guardó Campana.astro al llegar desde un enlace con utm_* o
+// con el gclid/fbclid de un anuncio. Vence a los 30 días.
+export function campanaGuardada(): string {
+  try {
+    const guardada = JSON.parse(localStorage.getItem('pa_campana') || 'null');
+    if (!guardada || typeof guardada.texto !== 'string') return '';
+    if (Date.now() - Number(guardada.t) > 30 * 864e5) return '';
+    return guardada.texto;
+  } catch {
+    return '';
+  }
+}
+
 export async function enviarLead(params: URLSearchParams): Promise<void> {
+  const campana = campanaGuardada();
+  const resumen = params.get(CAMPO_RESUMEN);
+  if (campana && resumen !== null) params.set(CAMPO_RESUMEN, `${resumen} | CAMPAÑA: ${campana}`);
   const body = params.toString();
   let r: Response | null = null;
   try {
@@ -46,8 +66,18 @@ export async function enviarLead(params: URLSearchParams): Promise<void> {
 
 // Evento Lead de Meta, una sola vez por visitante (como en /bioreactores).
 // pagina va como content_name para separar en Meta los leads de cada página.
+// GA4 recibe generate_lead en cada envío: márcalo como evento clave en GA4
+// (y, si hay Google Ads, impórtalo como conversión).
 export function registrarLead(pagina?: string): void {
-  const w = window as typeof window & { fbq?: (...args: unknown[]) => void };
+  const w = window as typeof window & {
+    fbq?: (...args: unknown[]) => void;
+    gtag?: (...args: unknown[]) => void;
+  };
+  try {
+    if (typeof w.gtag === 'function') w.gtag('event', 'generate_lead', { pagina: pagina ?? '' });
+  } catch {
+    // La medición nunca debe romper el envío.
+  }
   try {
     if (typeof w.fbq === 'function' && !localStorage.getItem('pa_lead_fired')) {
       if (pagina) w.fbq('track', 'Lead', { content_name: pagina });

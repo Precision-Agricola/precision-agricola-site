@@ -1,5 +1,15 @@
 # Relevo — hoja de leads y Apps Script
 
+## Actualización del 21 de diciembre de 2026
+
+- Si el visitante llegó con `utm_*`, `gclid` o `fbclid`, el sitio agrega
+  `| CAMPAÑA: utm_source=…, gclid=…, entrada=/ruta` al campo de «¿Qué deseas
+  hacer?» o al resumen del embudo. `construirLead_()` lo copia a **Notas**
+  como «Campaña: …», sin columnas nuevas. Hay que subir `Código.js` con
+  `clasp push` para que la hoja lo lea.
+- «¿Utilizas microorganismos?» ya se envía por la opción «Otro» del Form
+  (issue #67). La hoja guarda «Sí»/«No» igual que antes.
+
 ## Actualización del 24 de octubre de 2026
 
 - `estadoDesde_()` compara sin acentos, reconoce abreviaturas (CDMX, Edomex,

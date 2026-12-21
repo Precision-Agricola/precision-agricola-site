@@ -11,6 +11,9 @@ import tec from '../../assets/inicio/aliados/tec.png';
 import iteso from '../../assets/inicio/aliados/iteso.png';
 import wingtra from '../../assets/inicio/aliados/wingtra.png';
 import cna from '../../assets/inicio/aliados/cna.png';
+import uaz from '../../assets/inicio/aliados/uaz.png';
+import lumat from '../../assets/inicio/aliados/lumat.png';
+import bitelemetric from '../../assets/inicio/aliados/bitelemetric.png';
 
 // Alturas ajustadas a ojo para que cada logo pese parecido.
 const allies = [
@@ -20,11 +23,14 @@ const allies = [
   { src: iteso, alt: 'ITESO', height: 84 },
   { src: wingtra, alt: 'Wingtra', height: 68 },
   { src: cna, alt: 'Consejo Nacional Agropecuario', height: 54 },
+  { src: uaz, alt: 'Universidad Autónoma de Zacatecas', height: 50 },
+  { src: lumat, alt: 'LUMAT, Unidad Académica de Ciencia y Tecnología de la Luz y la Materia (UAZ)', height: 62 },
+  { src: bitelemetric, alt: 'Bitelemetric', height: 30 },
 ];
 // El segundo carril empieza a la mitad de la lista para que no se empalmen logos iguales.
 const rows = [
   { items: allies, reverse: false, label: true },
-  { items: [...allies.slice(3), ...allies.slice(0, 3)], reverse: true, label: false },
+  { items: [...allies.slice(5), ...allies.slice(0, 5)], reverse: true, label: false },
 ];
 // Cuatro copias por carril cubren pantallas de hasta unos 4000 px sin hueco.
 const copies = [0, 1, 2, 3];

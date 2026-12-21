@@ -1,7 +1,9 @@
 ---
 // Sección 3 de Inicio: alianzas en un carrusel continuo de CSS (sin Swiper).
-// La lista se repite una vez, oculta para lectores de pantalla, para que el giro
-// no tenga corte. Se detiene al pasar el cursor; con movimiento reducido queda fija.
+// Cada logo va en una tarjeta del mismo tamaño para que pesen igual. La lista se
+// repite (copias ocultas para lectores de pantalla) y el carril se mueve una copia
+// por ciclo, así el giro no tiene corte ni se detiene, tampoco al pasar el cursor.
+// Con movimiento reducido queda fija en una rejilla.
 import { Image } from 'astro:assets';
 import micasense from '../../assets/inicio/aliados/micasense.png';
 import udg from '../../assets/inicio/aliados/udg.png';
@@ -10,23 +12,29 @@ import iteso from '../../assets/inicio/aliados/iteso.png';
 import wingtra from '../../assets/inicio/aliados/wingtra.png';
 import cna from '../../assets/inicio/aliados/cna.png';
 
+// Alturas ajustadas a ojo para que cada logo ocupe un peso visual parecido.
 const allies = [
-  { src: micasense, alt: 'MicaSense', height: 34 },
-  { src: udg, alt: 'Universidad de Guadalajara', height: 72 },
-  { src: tec, alt: 'Tecnológico de Monterrey', height: 64 },
-  { src: iteso, alt: 'ITESO', height: 72 },
-  { src: wingtra, alt: 'Wingtra', height: 60 },
-  { src: cna, alt: 'Consejo Nacional Agropecuario', height: 48 },
+  { src: micasense, alt: 'MicaSense', height: 40 },
+  { src: udg, alt: 'Universidad de Guadalajara', height: 76 },
+  { src: tec, alt: 'Tecnológico de Monterrey', height: 70 },
+  { src: iteso, alt: 'ITESO', height: 76 },
+  { src: wingtra, alt: 'Wingtra', height: 62 },
+  { src: cna, alt: 'Consejo Nacional Agropecuario', height: 52 },
 ];
+// Cuatro copias cubren pantallas de hasta unos 4000 px sin hueco al final.
+const copies = [0, 1, 2, 3];
 ---
-<section class="alianzas bg-white py-20 md:py-24" aria-labelledby="alianzas-titulo">
-  <h2 id="alianzas-titulo" class="pa-eyebrow px-5 text-center" data-reveal>Nuestras alianzas estratégicas</h2>
+<section class="alianzas py-20 md:py-24" aria-labelledby="alianzas-titulo">
+  <div class="px-5 text-center" data-reveal>
+    <p class="pa-eyebrow">Trabajamos con</p>
+    <h2 id="alianzas-titulo" class="pa-h2 mt-3">Nuestras alianzas estratégicas</h2>
+  </div>
   <div class="alianzas__viewport">
-    <div class="alianzas__track">
-      {[0, 1].map((copy) => (
+    <div class="alianzas__track" style={`--copias: ${copies.length}`}>
+      {copies.map((copy) => (
         <ul class="alianzas__list" aria-hidden={copy ? 'true' : undefined}>
           {allies.map((ally) => (
-            <li>
+            <li class="alianzas__card">
               <Image src={ally.src} alt={copy ? '' : ally.alt} height={ally.height} densities={[1, 2]} loading="lazy" class="alianzas__logo" />
             </li>
           ))}
@@ -37,17 +45,31 @@ const allies = [
 </section>
 
 <style>
-  .alianzas__viewport { margin-top: 40px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-  .alianzas__track { display: flex; width: max-content; animation: alianzas-marquee 32s linear infinite; }
-  .alianzas__viewport:hover .alianzas__track { animation-play-state: paused; }
-  .alianzas__list { display: flex; align-items: center; gap: clamp(48px, 7vw, 96px); margin: 0; padding: 0 clamp(24px, 3.5vw, 48px); list-style: none; }
-  .alianzas__list li { flex: none; display: grid; place-items: center; height: 88px; }
-  .alianzas__logo { width: auto; filter: grayscale(1); opacity: .7; transition: filter .3s, opacity .3s; }
-  .alianzas__logo:hover { filter: none; opacity: 1; }
-  @keyframes alianzas-marquee { to { transform: translateX(-50%); } }
+  .alianzas { background: linear-gradient(180deg, #fff 0%, var(--color-brote) 100%); }
+  .alianzas__viewport {
+    --fade: clamp(40px, 12vw, 200px);
+    margin-top: clamp(36px, 4vw, 52px); padding-block: 14px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  }
+  .alianzas__track { --gap: clamp(14px, 2vw, 24px); display: flex; width: max-content; animation: alianzas-marquee 40s linear infinite; will-change: transform; backface-visibility: hidden; }
+  .alianzas__list { display: flex; align-items: center; gap: var(--gap); margin: 0; padding: 0 var(--gap) 0 0; list-style: none; }
+  .alianzas__card {
+    flex: none; display: grid; place-items: center;
+    width: clamp(150px, 15vw, 208px); height: clamp(96px, 9vw, 116px); padding: 18px 22px;
+    background: #fff; border: 1px solid rgb(26 60 42 / .08); border-radius: 18px;
+    box-shadow: 0 1px 2px rgb(15 36 25 / .04), 0 8px 24px -12px rgb(15 36 25 / .14);
+    transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s, border-color .4s;
+  }
+  .alianzas__logo { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; filter: grayscale(1) contrast(1.05); opacity: .7; transition: filter .4s, opacity .4s; }
+  @media (hover: hover) {
+    .alianzas__card:hover { transform: translateY(-4px); border-color: rgb(106 191 69 / .45); box-shadow: 0 2px 4px rgb(15 36 25 / .05), 0 18px 36px -14px rgb(45 106 79 / .35); }
+    .alianzas__card:hover .alianzas__logo { filter: none; opacity: 1; }
+  }
+  @keyframes alianzas-marquee { to { transform: translate3d(calc(-100% / var(--copias)), 0, 0); } }
   @media (prefers-reduced-motion: reduce) {
     .alianzas__track { animation: none; width: auto; justify-content: center; }
-    .alianzas__list { flex-wrap: wrap; justify-content: center; row-gap: 24px; }
+    .alianzas__list { flex-wrap: wrap; justify-content: center; padding: 0 20px; }
     .alianzas__list[aria-hidden] { display: none; }
     .alianzas__viewport { -webkit-mask-image: none; mask-image: none; }
   }

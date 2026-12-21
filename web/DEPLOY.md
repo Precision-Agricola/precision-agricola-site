@@ -82,7 +82,9 @@ Para publicar al instante sin esperar al cron, corre el mismo comando por SSH.
 
 ## Producción (www): corte desde October
 
-`www.precisionagricola.com` todavía sirve October desde `~/public_html`.
+El corte ya se hizo: el 21 de diciembre de 2026, `www.precisionagricola.com/version.txt`
+mostraba `d18dd76`, el mismo commit de `main`. October queda en
+`~/public_html-october` para el rollback.
 El sitio de Astro se publica en www con `.github/workflows/deploy-produccion.yml`,
 que **solo corre a mano** (Actions → «Desplegar producción» → Run workflow) y
 deja el build en la rama `prod-dist`, sin el `noindex` del beta y sin `/ui-kit`.

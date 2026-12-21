@@ -15,7 +15,7 @@ const jsonLd = {
         "@type": "Product",
         "name": "Kit Biorreactor Agrícola",
         "description": "Sistema de biofábrica on-farm para producir consorcios microbianos vivos directamente en la unidad de producción agrícola: biorreactor en acero inoxidable, cepas madre aisladas, medios de cultivo selectivos y kit de esterilización.",
-        "image": "https://www.precisionagricola.com/themes/precision-agricola/assets/images/bioreactors/tunnels_berries_og.jpg",
+        "image": new URL(og.src, Astro.site).href,
         "brand": { "@type": "Brand", "name": "Precisión Agrícola" },
         "category": "Equipo agrícola biotecnológico",
         "countryOfOrigin": { "@type": "Country", "name": "México" },

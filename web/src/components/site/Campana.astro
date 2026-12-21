@@ -1,0 +1,33 @@
+---
+// Atribución de campañas y clics a WhatsApp, en todas las páginas (BaseLayout).
+//
+// 1. Si la URL trae utm_*, gclid o fbclid, los guarda 30 días en localStorage
+//    (pa_campana). enviarLead() los agrega al lead como «| CAMPAÑA: …» y el
+//    Apps Script los pasa a Notas. Gana el último anuncio con etiqueta.
+// 2. Cada clic a wa.me manda contacto_whatsapp a GA4 y Contact a Meta, si
+//    están cargados.
+---
+<script is:inline>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      var partes = [];
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'].forEach(function (k) {
+        var v = q.get(k);
+        if (v) partes.push(k + '=' + v.replace(/[|,:]/g, ' ').trim().slice(0, 100));
+      });
+      if (partes.length) {
+        partes.push('entrada=' + location.pathname);
+        localStorage.setItem('pa_campana', JSON.stringify({ texto: partes.join(', '), t: Date.now() }));
+      }
+    } catch (e) {}
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[href*="wa.me/"]');
+      if (!a) return;
+      try {
+        if (typeof window.gtag === 'function') window.gtag('event', 'contacto_whatsapp', { pagina: location.pathname });
+        if (typeof window.fbq === 'function') window.fbq('track', 'Contact');
+      } catch (e) {}
+    });
+  })();
+</script>

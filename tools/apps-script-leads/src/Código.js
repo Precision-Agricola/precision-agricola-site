@@ -570,6 +570,11 @@ function construirLead_(fila, encabezados, id) {
   } else if (pais !== 'México' && gasto) {
     avisos.push('El gasto viene en moneda de ' + pais + ', no en MXN: convertir');
   }
+  /* El sitio agrega «| CAMPAÑA: utm_source=…, gclid=…» cuando el visitante
+     llegó desde un anuncio o un enlace etiquetado. Va a Notas para no mover
+     las columnas de la hoja. */
+  const campana = String(r['CAMPAÑA'] || (intencion.match(/\|\s*CAMPA[ÑN]A\s*:\s*([^|]+)/i) || [])[1] || '').trim();
+  if (campana) avisos.push('Campaña: ' + campana);
   registro['Notas'] = avisos.join(' · ');
   registro['ID'] = id;
 

@@ -270,6 +270,14 @@ const { origen } = Astro.props;
     for (const [key, value] of data) {
       if (key === 'company_url' || typeof value !== 'string') continue;
       if (key.includes('.other_option_response') && !value.trim()) continue;
+      // En el Google Form esta pregunta es de opción múltiple y no tiene «Sí» ni
+      // «No» (issue #67): va por su opción «Otro», como en /biofabrica. La hoja
+      // guarda el texto tal cual, así que el Apps Script sigue leyendo Sí/No.
+      if (key === 'entry.1366426429') {
+        params.append(key, '__other_option__');
+        params.append(`${key}.other_option_response`, value);
+        continue;
+      }
       params.append(key, value);
     }
     const origen = form.dataset.origen ?? '';

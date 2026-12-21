@@ -4,15 +4,10 @@
 // Va en el slot head del layout:
 //   <MetaPixel slot="head" />
 // El evento Lead lo dispara registrarLead() de src/scripts/enviar-lead.ts al
-// enviar el formulario. Con leadRespaldo (solo /gracias-diagnostico) también
-// se dispara al cargar si el visitante llegó sin pasar por el formulario.
-interface Props {
-  leadRespaldo?: boolean;
-}
-const { leadRespaldo = false } = Astro.props;
+// enviar un formulario, nunca al cargar una página.
 const id = '5389193441304738';
 ---
-<script is:inline define:vars={{ id, leadRespaldo }}>
+<script is:inline define:vars={{ id }}>
   // Stub oficial de Meta: fbq existe desde el inicio y encola los eventos.
   // fbevents.js (~900 ms de CPU en móvil) se pide después de `load` y en un
   // momento ocioso, para no bloquear el render (issue #65).
@@ -27,12 +22,4 @@ const id = '5389193441304738';
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', id);
   fbq('track', 'PageView');
-  if (leadRespaldo) {
-    try {
-      if (!localStorage.getItem('pa_lead_fired')) {
-        fbq('track', 'Lead');
-        localStorage.setItem('pa_lead_fired', '1');
-      }
-    } catch (e) {}
-  }
 </script>

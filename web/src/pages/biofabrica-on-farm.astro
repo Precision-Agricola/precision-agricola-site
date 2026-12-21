@@ -29,7 +29,7 @@ const recursos = [
   title={meta.title}
   description={meta.description}
   image={og.src}
-  jsonLd={[jsonLdArticle, jsonLdFaq]}
+  jsonLd={[{ ...jsonLdArticle, image: new URL(og.src, Astro.site).href }, jsonLdFaq]}
 >
   <Fragment slot="head">
     <meta property="og:type" content="article" />

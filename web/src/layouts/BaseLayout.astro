@@ -13,6 +13,7 @@ import Nav from '../components/site/Nav.astro';
 import Footer from '../components/site/Footer.astro';
 import Reveal from '../components/ui/Reveal.astro';
 import Analitica from '../components/site/Analitica.astro';
+import Campana from '../components/site/Campana.astro';
 
 interface Props {
   /** Título completo, igual al del sitio actual. */
@@ -91,6 +92,7 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <script is:inline>document.documentElement.classList.add('js')</script>
     {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
     {analitica && <Analitica />}
+    {analitica && <Campana />}
     <slot name="head" />
   </head>
   <body class="min-h-screen bg-white text-bosque antialiased">

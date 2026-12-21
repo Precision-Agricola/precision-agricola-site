@@ -183,10 +183,9 @@ export const jsonLdArticle = {
     name: 'Precisión Agrícola',
     logo: {
       '@type': 'ImageObject',
-      url: 'https://www.precisionagricola.com/themes/precision-agricola/assets/images/favicon-32x32.png',
+      url: 'https://www.precisionagricola.com/apple-touch-icon.png',
     },
   },
-  image: 'https://www.precisionagricola.com/themes/precision-agricola/assets/images/bioreactors/tunnels_berries_og.jpg',
   datePublished: '2026-05-10',
   dateModified: '2026-10-02',
   mainEntityOfPage: 'https://www.precisionagricola.com/biofabrica-on-farm',

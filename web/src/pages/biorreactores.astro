@@ -4,6 +4,7 @@ import Section from '../components/ui/Section.astro';
 import Button from '../components/ui/Button.astro';
 import Picture from '../components/ui/Picture.astro';
 import MetaPixel from '../components/site/MetaPixel.astro';
+import { migas } from '../data/migas';
 import Diagnostico from '../components/biorreactores/Diagnostico.astro';
 import fondo from '../assets/biorreactores/main_bg.jpg';
 import equipo from '../assets/biorreactores/bioreactores.png';
@@ -12,50 +13,12 @@ import letras from '../assets/biorreactores/pa_letras_logo.png';
 import logo from '../assets/biorreactores/logo-pa.png';
 import og from '../assets/biorreactores/tunnels_berries_og.jpg';
 // Reveal se incluye en BaseLayout y se activa mediante data-reveal.
-const title = "Biorreactores agrícolas mexicanos para bioinsumos | Precisión Agrícola";
-const description = "Biorreactores agrícolas desarrollados en México para producir microorganismos en tu rancho. Compara configuración, monitoreo y costos; solicita un diagnóstico y cotización.";
+const title = "Biorreactores agrícolas para bioinsumos | Precisión Agrícola";
+const description = "Biorreactores agrícolas hechos en México para producir microorganismos en tu rancho. Compara equipo, monitoreo y costos, y pide un diagnóstico gratis.";
+// Sin Product: Google lo marca como inválido si no trae precio, reseñas ni
+// calificación, y el precio se cotiza con cada cliente.
 const jsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Biorreactores Agrícolas — Biofábrica On-Farm",
-    "description": "Sistema de biorreactores agrícolas IoT para producción on-farm de bioinsumos y consorcios microbianos. Consulta la configuración y las especificaciones del equipo en la ficha técnica.",
-    "brand": {
-      "@type": "Brand",
-      "name": "Precisión Agrícola"
-    },
-    "manufacturer": {
-      "@type": "Organization",
-      "name": "Precisión Agrícola",
-      "url": "https://www.precisionagricola.com",
-      "areaServed": [
-        {
-          "@type": "State",
-          "name": "Jalisco",
-          "containedInPlace": {
-            "@type": "Country",
-            "name": "México"
-          }
-        },
-        {
-          "@type": "State",
-          "name": "Michoacán",
-          "containedInPlace": {
-            "@type": "Country",
-            "name": "México"
-          }
-        }
-      ],
-      "telephone": "+52-33-1117-4441"
-    },
-    "image": new URL(equipo.src, Astro.site).href,
-    "url": "https://www.precisionagricola.com/biorreactores",
-    "countryOfOrigin": {
-      "@type": "Country",
-      "name": "México"
-    },
-    "category": "Agricultura de Precisión"
-  },
+  migas([['Biorreactores', '/biorreactores']]),
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",

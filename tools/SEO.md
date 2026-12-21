@@ -99,3 +99,16 @@ resultados y autorización reales; no inventar testimonios ni comprar enlaces.
 - https://developers.google.com/search/docs/crawling-indexing/block-indexing
 - https://developers.google.com/search/docs/appearance/title-link
 - https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+
+## Ajustes del 21 de diciembre de 2026 (sitio de Astro)
+
+- Títulos de 60 caracteres o menos y descripciones de 155 o menos, que es lo
+  que Google muestra sin cortar, en Inicio, /biorreactores, /kit-biorreactor,
+  /drones, /acerca-de y /contacto. Se conservan las mismas palabras clave.
+- Se quita el `Product` de /biorreactores y /kit-biorreactor: sin `offers`,
+  `review` ni `aggregateRating`, Google lo marca como inválido, y el precio
+  se cotiza con cada cliente. Si un día se publica un precio «desde», se
+  puede volver a poner con `offers`.
+- `BreadcrumbList` (`web/src/data/migas.ts`) en /biorreactores,
+  /kit-biorreactor y /biofabrica-on-farm.
+- Las imágenes del JSON-LD apuntan a `/_astro/…`; las de `/themes/…` daban 404.

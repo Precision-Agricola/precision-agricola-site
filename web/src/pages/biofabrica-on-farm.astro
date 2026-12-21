@@ -6,6 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/ui/Section.astro';
 import Button from '../components/ui/Button.astro';
 import Picture from '../components/ui/Picture.astro';
+import { migas } from '../data/migas';
 import {
   meta,
   beneficios,
@@ -29,7 +30,7 @@ const recursos = [
   title={meta.title}
   description={meta.description}
   image={og.src}
-  jsonLd={[{ ...jsonLdArticle, image: new URL(og.src, Astro.site).href }, jsonLdFaq]}
+  jsonLd={[{ ...jsonLdArticle, image: new URL(og.src, Astro.site).href }, jsonLdFaq, migas([['Guía de biofábricas', '/biofabrica-on-farm']])]}
 >
   <Fragment slot="head">
     <meta property="og:type" content="article" />

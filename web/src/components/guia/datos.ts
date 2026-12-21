@@ -18,25 +18,25 @@ export const beneficios: Beneficio[] = [
   {
     titulo: 'Automatización IoT continua',
     texto:
-      'Sensores miden pH, oxígeno disuelto, temperatura, CO₂, NH₃ y H₂S durante toda la fermentación. La oxigenación y recirculación se controlan automáticamente según el protocolo del consorcio en producción.',
+      'Según la configuración, los sensores miden pH, oxígeno disuelto, temperatura y gases durante la fermentación, y la oxigenación y recirculación siguen el protocolo del consorcio en producción.',
     icono: 'M2 5a1 1 0 011-1h14a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V5zm2 1v8h12V6H4zm2 2h8v1H6V8zm0 2h8v1H6v-1zm0 2h5v1H6v-1z',
   },
   {
     titulo: 'Datos históricos por lote',
     texto:
-      'Cada ciclo productivo se registra: parámetros de fermentación, fechas de muestreo, conteo de UFC, identidad de la cepa. Permite trazabilidad completa y análisis de tendencias por cultivo y región.',
+      'Cada ciclo productivo se registra: parámetros de fermentación, fechas de muestreo, conteo de UFC, identidad de la cepa. Ese registro permite revisar cada lote y comparar tendencias por cultivo y región.',
     icono: 'M3 17h14v1H3v-1zm2-4h2v3H5v-3zm3-3h2v6H8v-6zm3-3h2v9h-2V7zm3-3h2v12h-2V4z',
   },
   {
     titulo: 'Aplicación fresca en el sitio',
     texto:
-      'Los microorganismos se aplican al cultivo dentro de horas o pocos días de cosechados del biorreactor, sin las pérdidas de viabilidad asociadas al transporte y almacenamiento prolongado de productos comerciales.',
+      'Los microorganismos se aplican al cultivo dentro de horas o pocos días de cosechados del biorreactor, sin el transporte ni el almacenamiento prolongado de un producto comercial.',
     icono: 'M10 2a8 8 0 100 16 8 8 0 000-16zm-.5 11.5l-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4-6 6z',
   },
   {
-    titulo: 'Autonomía operativa',
+    titulo: 'Producción según tu calendario',
     texto:
-      'El productor define cuándo, cuánto y de qué consorcio producir según su calendario agronómico. Sin dependencia de la disponibilidad del proveedor, tiempos de embarque o desabastos estacionales.',
+      'El productor define cuándo, cuánto y de qué consorcio producir según su calendario agronómico. Precisión Agrícola suministra el medio de cultivo y la cepa madre; la producción y la aplicación quedan en el rancho.',
     icono:
       'M9 2h2v2H9V2zm0 14h2v2H9v-2zM2 9h2v2H2V9zm14 0h2v2h-2V9zm-1.6-5.4l1.4 1.4-1.4 1.4-1.4-1.4 1.4-1.4zm-9.8 9.8l1.4 1.4-1.4 1.4-1.4-1.4 1.4-1.4zm9.8 1.4l-1.4-1.4 1.4-1.4 1.4 1.4-1.4 1.4zm-9.8-9.8L3.2 4.6 4.6 3.2l1.4 1.4-1.4 1.4z',
   },
@@ -154,7 +154,7 @@ export const preguntasFrecuentes: PreguntaFrecuente[] = [
   {
     pregunta: '¿Cómo se controla la calidad de cada lote?',
     respuesta:
-      'Por dos vías paralelas: (1) sensores IoT que registran continuamente pH, oxígeno disuelto, temperatura, CO₂, NH₃ y H₂S durante toda la fermentación; (2) muestreo microbiológico cada 15 días con diluciones seriadas y conteo de UFC en placa Petri incubada a 28-30 °C por 48-72 horas, lo que permite identificar el pico de producción óptimo y decidir si reactivar el ciclo o reforzar con cepa nueva.',
+      'Por dos vías paralelas: (1) sensores IoT que registran los parámetros de la fermentación (pH, oxígeno disuelto, temperatura y, según la configuración, gases); (2) muestreo microbiológico cada 15 días con diluciones seriadas y conteo de UFC en placa Petri incubada a 28-30 °C por 48-72 horas, lo que permite identificar el pico de producción óptimo y decidir si reactivar el ciclo o reforzar con cepa nueva.',
   },
   {
     pregunta: '¿Cada cuándo hay que limpiar el sistema?',
@@ -164,7 +164,7 @@ export const preguntasFrecuentes: PreguntaFrecuente[] = [
   {
     pregunta: '¿En qué etapa está la validación del sistema?',
     respuesta:
-      'El sistema integrado se encuentra en validación de campo con productores piloto. Los protocolos operativos están definidos y operativos; lo que sigue refinándose es la respuesta agronómica diferenciada por cultivo y región climática, con acumulación de datos históricos por cada ciclo productivo registrado.',
+      'El sistema integrado se encuentra en validación de campo con productores piloto. Los protocolos de operación están escritos y se usan con esos productores; la respuesta agronómica por cultivo y región climática todavía se está midiendo con los datos de cada ciclo registrado.',
   },
 ];
 
@@ -206,7 +206,7 @@ export const jsonLdFaq = {
       name: '¿Qué es una biofábrica on-farm?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Una biofábrica on-farm es una infraestructura biotecnológica instalada directamente en la unidad de producción agrícola, compuesta por biorreactores con sensores IoT, cepas microbianas certificadas y protocolos de fermentación. Permite al productor multiplicar microorganismos benéficos y aplicar bioinsumos frescos en el sitio donde se necesitan.',
+        text: 'Una biofábrica on-farm es una infraestructura biotecnológica instalada directamente en la unidad de producción agrícola, compuesta por biorreactores con sensores IoT, cepas madre y protocolos de fermentación. Permite al productor multiplicar microorganismos benéficos y aplicar bioinsumos frescos en el sitio donde se necesitan.',
       },
     },
     {
@@ -222,7 +222,7 @@ export const jsonLdFaq = {
       name: '¿Cómo se controla la calidad de cada lote producido?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Mediante sensores IoT que registran continuamente pH, oxígeno disuelto, temperatura, CO₂, NH₃ y H₂S durante toda la fermentación. Cada 15 días se realiza muestreo microbiológico con técnica de diluciones seriadas y conteo de UFC en placa Petri incubada a 28-30 °C por 48-72 horas para validar la viabilidad.',
+        text: 'Mediante sensores IoT que registran los parámetros de la fermentación: pH, oxígeno disuelto, temperatura y, según la configuración, gases. Cada 15 días se realiza muestreo microbiológico con técnica de diluciones seriadas y conteo de UFC en placa Petri incubada a 28-30 °C por 48-72 horas para validar la viabilidad.',
       },
     },
     {
@@ -230,7 +230,7 @@ export const jsonLdFaq = {
       name: '¿En qué etapa está la validación del sistema?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'El sistema integrado biorreactor + IoT + consorcios microbianos está en fase de validación en campo con productores piloto en Jalisco y Michoacán. Cada ciclo productivo aporta datos históricos al modelo de operación, lo que permite optimización continua de protocolos por cultivo, región y consorcio.',
+        text: 'El sistema integrado biorreactor + IoT + consorcios microbianos está en fase de validación en campo con productores piloto en Jalisco y Michoacán. La respuesta agronómica por cultivo y región todavía se está midiendo; cada ciclo productivo aporta datos para refinar los protocolos.',
       },
     },
   ],

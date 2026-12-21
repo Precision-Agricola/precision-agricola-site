@@ -31,7 +31,7 @@ const services = [
 
 const advantages = [
   'Aspersiones nocturnas',
-  'Ahorro del 90% de agua',
+  'Menos agua por hectárea',
   'Aplicaciones homogéneas',
   'Aplicaciones sin desperdicios',
   'Aplicaciones en suelos mojados',
@@ -204,14 +204,15 @@ const jsonLd = {
         </table>
       </div>
     </div>
+    <p class="mt-4 text-sm text-bosque/60" data-reveal>Cifras de referencia por hectárea. Cambian con el cultivo, el producto, el clima, el terreno y el equipo.</p>
   </Section>
 
   <!-- Mapas: el mismo huerto en color natural y en NDVI. -->
-  <Section id="mapas" tone="noche" eyebrow="Antes de volar, medimos" title="Mapas de fertilidad y análisis georreferenciado" lead="Con vuelos multiespectrales vemos qué árboles necesitan atención y aplicamos solo donde hace falta. Desliza para comparar.">
+  <Section id="mapas" tone="noche" eyebrow="Antes de volar, medimos" title="Mapas de fertilidad y análisis georreferenciado" lead="Los vuelos multiespectrales señalan qué árboles tienen menor vigor. El NDVI no dice la causa: la confirmamos en campo antes de decidir dónde aplicar. Desliza para comparar.">
     <figure class="dr-compare relative aspect-[4/3] overflow-hidden sm:aspect-[2560/1143] rounded-[var(--radius-card)] ring-1 ring-white/10" data-reveal style="--cut:50%">
       <Picture src={campo} alt="Huerto en hileras visto desde el dron en color natural" sizes="(min-width: 1152px) 1152px, 100vw" class="block h-full w-full object-cover" />
       <div class="dr-compare__top absolute inset-0">
-        <Picture src={ndvi} alt="El mismo huerto en mapa NDVI: verde con vigor, rojo con estrés" sizes="(min-width: 1152px) 1152px, 100vw" class="h-full w-full object-cover" />
+        <Picture src={ndvi} alt="El mismo huerto en mapa NDVI: verde con más vigor, rojo con menos vigor" sizes="(min-width: 1152px) 1152px, 100vw" class="h-full w-full object-cover" />
       </div>
       <div class="dr-compare__line pointer-events-none absolute inset-y-0" aria-hidden="true">
         <span class="absolute top-1/2 left-1/2 grid size-11 -translate-1/2 place-items-center rounded-full bg-white text-bosque shadow-lg">

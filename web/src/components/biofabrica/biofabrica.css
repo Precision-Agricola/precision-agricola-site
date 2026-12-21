@@ -324,6 +324,7 @@ input[type=range]::-moz-range-thumb {
 }
 
 .legal { font-size: .74rem; color: var(--txt-3); text-align: center; margin-top: 1rem; line-height: 1.5; }
+.legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* ── Transiciones ───────────────────────────────── */
 .ent-enter-active, .ent-leave-active { transition: opacity .3s ease, transform .35s cubic-bezier(.22,.7,.3,1); }

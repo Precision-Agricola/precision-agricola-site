@@ -74,8 +74,19 @@ Para publicar al instante sin esperar al cron, corre el mismo comando por SSH.
 ~/.acme.sh/acme.sh --deploy -d beta.precisionagricola.com --deploy-hook cpanel_uapi
 ```
 
-- El certificado del dominio principal vence el 27 de enero de 2027 y no se
-  renueva solo; se puede emitir igual con `acme.sh`, con `-w ~/public_html`.
+- Desde el 21 de diciembre de 2026, `precisionagricola.com` y `www` usan un
+  certificado de Let's Encrypt emitido con el mismo `acme.sh`, que lo renueva
+  solo (vence el 21 de marzo de 2027; el de GoDaddy vencía el 27 de enero):
+
+```bash
+~/.acme.sh/acme.sh --issue --server letsencrypt -d precisionagricola.com -d www.precisionagricola.com -w ~/www-astro --keylength ec-256
+~/.acme.sh/acme.sh --deploy -d precisionagricola.com --deploy-hook cpanel_uapi --ecc
+```
+
+  El cron de producción no borra el reto: `git reset --hard` no toca los
+  archivos sin seguimiento de `.well-known`. El certificado de GoDaddy sigue en
+  cPanel › SSL/TLS para volver atrás; después, `acme.sh --remove -d
+  precisionagricola.com --ecc` para que no se reinstale.
 - `web/public/.htaccess` redirige HTTP a HTTPS y `precisionagricola.com` a
   `https://www.precisionagricola.com` con 301 (salvo `/.well-known/`), y envía
   `Strict-Transport-Security` (`max-age=31536000`) en respuestas HTTPS.
@@ -84,7 +95,8 @@ Para publicar al instante sin esperar al cron, corre el mismo comando por SSH.
 
 El corte ya se hizo: el 21 de diciembre de 2026, `www.precisionagricola.com/version.txt`
 mostraba `d18dd76`, el mismo commit de `main`. October queda en
-`~/public_html-october` para el rollback.
+`~/public_html-october` para el rollback. El cron del paso 4 se agregó ese
+mismo día; antes, www solo se actualizaba al correr el comando a mano.
 El sitio de Astro se publica en www con `.github/workflows/deploy-produccion.yml`,
 que **solo corre a mano** (Actions → «Desplegar producción» → Run workflow) y
 deja el build en la rama `prod-dist`, sin el `noindex` del beta y sin `/ui-kit`.

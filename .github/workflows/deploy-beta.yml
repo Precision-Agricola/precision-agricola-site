@@ -51,7 +51,9 @@ jobs:
             echo '    Header always set X-Robots-Tag "noindex, nofollow"'
             echo '</IfModule>'
           } >> dist/.htaccess
-          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+          # Sin Disallow: si robots.txt bloquea el beta, Google no puede leer el
+          # noindex y podría listar sus direcciones.
+          printf 'User-agent: *\nAllow: /\n' > dist/robots.txt
           echo "${GITHUB_SHA}" > dist/version.txt
 
       - name: Publicar el build en la rama beta-dist

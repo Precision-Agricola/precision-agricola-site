@@ -1,0 +1,105 @@
+---
+// /refacciones: catálogo de piezas de dron del inventario, con cotización por WhatsApp.
+// Los datos y cómo agregar piezas están en src/data/refacciones.ts.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import Button from '../components/ui/Button.astro';
+import Picture from '../components/ui/Picture.astro';
+import { whatsapp, TELEFONO, TELEFONO_HREF } from '../components/contacto/datos';
+import { grupos, refacciones, mensajeCotizacion } from '../data/refacciones';
+import { migas } from '../data/migas';
+
+const title = 'Refacciones para drones agrícolas DJI Agras | Precisión Agrícola';
+const description = 'Refacciones de drones DJI Agras T30 y MG-1P, Inspire 1, MicaSense y Skydroid: chasis, brazos, motores, baterías y aspersión. Cotiza por WhatsApp.';
+const iconWa = 'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z';
+
+const secciones = grupos
+  .map((g) => ({ ...g, piezas: refacciones.filter((r) => r.grupo === g.id) }))
+  .filter((g) => g.piezas.length > 0);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Refacciones para drones agrícolas',
+    description,
+    url: 'https://www.precisionagricola.com/refacciones',
+    inLanguage: 'es-MX',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: refacciones.length,
+      itemListElement: refacciones.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.nombre })),
+    },
+  },
+  migas([['Drones', '/drones'], ['Refacciones', '/refacciones']]),
+];
+---
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <section class="relative isolate overflow-hidden bg-noche px-5 pt-36 pb-16 text-white md:pt-40 md:pb-20">
+    <div class="absolute -top-40 right-[-10%] -z-10 size-[520px] rounded-full bg-lima/15 blur-3xl" aria-hidden="true"></div>
+    <div class="mx-auto max-w-6xl">
+      <p class="pa-eyebrow text-lima!" data-reveal>Drones · Refacciones</p>
+      <h1 class="pa-h1 mt-4 max-w-3xl" data-reveal>Refacciones para drones agrícolas</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/80" data-reveal>
+        Piezas de nuestro inventario para DJI Agras T30 y MG-1P, Inspire 1 y otros equipos. Elige una pieza y te confirmamos por WhatsApp precio, estado y disponibilidad.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3" data-reveal>
+        <Button href={whatsapp('Hola, busco una refacción para mi dron. ¿Me pueden ayudar?')} size="lg" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconWa} /></svg>
+          ¿No ves tu pieza? Pregúntanos
+        </Button>
+        <Button href={TELEFONO_HREF} variant="ghost-light" size="lg">Llamar al {TELEFONO}</Button>
+      </div>
+      <nav class="mt-12" aria-label="Equipos">
+        <ul class="flex flex-wrap gap-2">
+          {secciones.map((g) => (
+            <li>
+              <a href={`#${g.id}`} class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.06] px-4 py-2 text-sm font-semibold transition-colors hover:border-lima/60 hover:bg-white/10">
+                {g.titulo}
+                <span class="rounded-full bg-lima/20 px-2 text-xs text-lima">{g.piezas.length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  {secciones.map((g, i) => (
+    <Section id={g.id} tone={i % 2 ? 'brote' : 'white'} eyebrow={`${g.piezas.length} ${g.piezas.length === 1 ? 'pieza' : 'piezas'}`} title={g.titulo} lead={g.lead} class="scroll-mt-16">
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
+        {g.piezas.map((r) => (
+          <li id={r.ids[0].toLowerCase()} class="flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-bosque/10 bg-white shadow-[var(--shadow-card)]">
+            <div class="relative aspect-[4/3] overflow-hidden bg-bosque/5">
+              <Picture src={r.foto} alt={r.alt} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" pictureClass="absolute inset-0" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="text-xs font-bold tracking-[.12em] text-medio uppercase">{r.equipo}</p>
+              <h3 class="mt-2 text-lg leading-snug font-extrabold">{r.nombre}</h3>
+              {r.parte && <p class="mt-3 text-sm text-bosque/70"><span class="font-semibold text-bosque">No. de parte:</span> {r.parte}</p>}
+              {r.nota && <p class="mt-2 text-sm text-bosque/70">{r.nota}</p>}
+              {r.bateria && <p class="mt-2 text-sm text-bosque/70">Batería de litio: no viaja por paquetería normal. Te decimos cómo entregarla.</p>}
+              <div class="mt-auto pt-5">
+                <div class="flex items-center justify-between gap-3 border-t border-bosque/10 pt-4 text-sm">
+                  <span class="font-semibold">Precio a consultar</span>
+                  <span class="font-mono text-xs text-bosque/50">{r.ids.length > 1 ? `${r.ids[0]} +${r.ids.length - 1}` : r.ids[0]}</span>
+                </div>
+                <Button href={whatsapp(mensajeCotizacion(r))} target="_blank" rel="noopener" class="mt-4 w-full">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={iconWa} /></svg>
+                  Cotizar por WhatsApp
+                </Button>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  ))}
+
+  <Section tone="bosque" width="narrow" center eyebrow="Reparación" title="¿Tu dron necesita algo más que una pieza?" lead="También diagnosticamos y reparamos drones agrícolas para que vuelvan a volar sin perder la temporada.">
+    <div class="flex flex-wrap justify-center gap-3" data-reveal>
+      <Button href="/drones#reparacion" size="lg">Ver servicio de reparación</Button>
+      <Button href="/contacto" variant="ghost-light" size="lg">Contáctanos</Button>
+    </div>
+  </Section>
+</BaseLayout>

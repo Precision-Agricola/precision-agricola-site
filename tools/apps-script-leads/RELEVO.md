@@ -1,5 +1,16 @@
 # Relevo — hoja de leads y Apps Script
 
+## Actualización del 31 de diciembre de 2026
+
+- Aviso inmediato por correo para cada lead nuevo: `avisarLead` corre con un
+  activador de envío del formulario sobre `CONFIG.ORIGEN_ID` y manda nombre,
+  WhatsApp (con enlace `wa.me`), ubicación, ruta, puntaje y campaña.
+- Está apagado hasta llenar `CONFIG.AVISO_CORREO` y ejecutar una vez
+  `activarAvisoInmediato` (también en el menú Biofábrica). Pide permisos de
+  correo y de activadores. Repetirlo no duplica el activador.
+- No escribe en ninguna hoja: la sincronización a Leads sigue siendo manual.
+- `construirAviso_` es pura y tiene pruebas en `test-leads.cjs`.
+
 ## Actualización del 21 de diciembre de 2026
 
 - Si el visitante llegó con `utm_*`, `gclid` o `fbclid`, el sitio agrega

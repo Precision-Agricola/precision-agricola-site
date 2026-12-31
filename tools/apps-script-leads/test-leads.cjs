@@ -151,3 +151,18 @@ test('la campaña del anuncio llega a Notas desde el formulario y desde el embud
   assert.match(embudo.Notas, /Campaña: utm_source=facebook, fbclid=xyz/);
   assert.doesNotMatch(lead('RUTA SOLICITADA: equipo | Superficie: 20 ha').Notas, /Campaña/);
 });
+test('el aviso inmediato arma asunto, enlace de WhatsApp y campaña', () => {
+  const fila = ['2026-12-31', 'Ejemplo ficticio', 'ejemplo@example.invalid', '33 0000 0000', 'Prueba', 'Zapopan, Jalisco', 'Berries', '25', '', 'Suelo', 'Quiero cotizar | PÁGINA: landing | CAMPAÑA: utm_source=meta, utm_campaign=biorreactores-dic'];
+  const h = ['Marca temporal', 'Nombre Completo', 'Correo', 'WhatsApp', 'Rancho', 'Ubicación', 'Cultivo Principal', 'Superficie total', 'Cuánto inviertes', 'principal problema', '¿Qué deseas hacer?'];
+  const aviso = ctx.construirAviso_(ctx.construirLead_(fila, h, 'prueba'));
+  assert.match(aviso.asunto, /^Lead nuevo · (Alta|Media|Baja) · Ejemplo ficticio · Jalisco$/);
+  assert.match(aviso.cuerpo, /https:\/\/wa\.me\/523300000000/);
+  assert.match(aviso.cuerpo, /Origen: Formulario \/biorreactores/);
+  assert.match(aviso.cuerpo, /Campaña: utm_source=meta, utm_campaign=biorreactores-dic/);
+  assert.doesNotMatch(aviso.cuerpo, /undefined/);
+});
+test('sin correo configurado, el aviso no hace nada', () => {
+  assert.equal(vm.runInContext('CONFIG.AVISO_CORREO', ctx), '');
+  assert.doesNotThrow(() => ctx.avisarLead({ range: {} }));
+  assert.throws(() => ctx.activarAvisoInmediato(), /AVISO_CORREO/);
+});

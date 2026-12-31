@@ -29,9 +29,12 @@ const CONFIG = {
   DIAS_LEAD_FRIO: 7,
 
   // Correo que recibe un aviso en cuanto llega cada lead. Vacío = sin aviso.
-  // Para varios destinatarios, sepáralos con comas. Después de llenarlo,
-  // ejecuta una vez «activarAvisoInmediato» (o el menú Biofábrica).
-  AVISO_CORREO: ''
+  // Después de llenarlo, ejecuta una vez «activarAvisoInmediato» (o el menú
+  // Biofábrica).
+  AVISO_CORREO: 'precisionagricolamx@gmail.com',
+
+  // Copias del aviso, separadas por comas. Vacío = sin copia.
+  AVISO_COPIA: ''
 };
 
 const HOJA_LEADS  = 'Leads';
@@ -672,7 +675,10 @@ function avisarLead(e) {
     const fila = hoja.getRange(e.range.getRow(), 1, 1, ancho).getValues()[0];
     const lead = construirLead_(fila, encabezados, generarId_(fila, encabezados));
     const aviso = construirAviso_(lead);
-    MailApp.sendEmail({ to: para, subject: aviso.asunto, body: aviso.cuerpo });
+    const correo = { to: para, subject: aviso.asunto, body: aviso.cuerpo };
+    const copia = String(CONFIG.AVISO_COPIA || '').trim();
+    if (copia) correo.cc = copia;
+    MailApp.sendEmail(correo);
   } catch (err) {
     // Un aviso fallido nunca debe afectar la respuesta: queda en la hoja.
     console.error('avisarLead: ' + (err && err.message));

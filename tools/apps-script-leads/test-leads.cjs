@@ -162,9 +162,23 @@ test('el aviso inmediato arma asunto, enlace de WhatsApp y campaña', () => {
   assert.doesNotMatch(aviso.cuerpo, /undefined/);
 });
 test('sin correo configurado, el aviso no hace nada', () => {
-  assert.equal(vm.runInContext('CONFIG.AVISO_CORREO', ctx), '');
+  const antes = vm.runInContext('CONFIG.AVISO_CORREO', ctx);
+  vm.runInContext("CONFIG.AVISO_CORREO = ''", ctx);
   assert.doesNotThrow(() => ctx.avisarLead({ range: {} }));
   assert.throws(() => ctx.activarAvisoInmediato(), /AVISO_CORREO/);
+  vm.runInContext(`CONFIG.AVISO_CORREO = ${JSON.stringify(antes)}`, ctx);
+});
+test('el aviso va al correo principal con las copias configuradas', () => {
+  const enviados = [];
+  ctx.MailApp = { sendEmail: m => enviados.push(m) };
+  vm.runInContext("CONFIG.AVISO_COPIA = 'copia@example.invalid'", ctx);
+  const h = ['Marca temporal', 'Nombre Completo', 'Correo', 'WhatsApp'];
+  const fila = ['2026-12-31', 'Ejemplo ficticio', 'ejemplo@example.invalid', '3300000000'];
+  const hoja = { getLastColumn: () => 4, getRange: (r) => ({ getValues: () => [r === 1 ? h : fila] }) };
+  ctx.avisarLead({ range: { getSheet: () => hoja, getRow: () => 2 } });
+  assert.equal(enviados.length, 1);
+  assert.equal(enviados[0].to, 'precisionagricolamx@gmail.com');
+  assert.equal(enviados[0].cc, 'copia@example.invalid');
 });
 test('la opción «Recibir información y cotización» tiene ruta propia y no se confunde con equipo', () => {
   assert.equal(ctx.rutaDesdeIntencion_('Recibir información y cotización'), 'informacion');

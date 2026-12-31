@@ -5,7 +5,7 @@
 - Aviso inmediato por correo para cada lead nuevo: `avisarLead` corre con un
   activador de envío del formulario sobre `CONFIG.ORIGEN_ID` y manda nombre,
   WhatsApp (con enlace `wa.me`), ubicación, ruta, puntaje y campaña.
-- Está apagado hasta llenar `CONFIG.AVISO_CORREO` y ejecutar una vez
+- Va a `CONFIG.AVISO_CORREO` con copia a `CONFIG.AVISO_COPIA`. Se activa al ejecutar una vez
   `activarAvisoInmediato` (también en el menú Biofábrica). Pide permisos de
   correo y de activadores. Repetirlo no duplica el activador.
 - No escribe en ninguna hoja: la sincronización a Leads sigue siendo manual.

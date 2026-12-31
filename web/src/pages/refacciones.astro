@@ -17,6 +17,8 @@ const secciones = grupos
   .map((g) => ({ ...g, piezas: refacciones.filter((r) => r.grupo === g.id) }))
   .filter((g) => g.piezas.length > 0);
 
+const creditos = refacciones.filter((r) => r.fuente);
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -71,7 +73,8 @@ const jsonLd = [
         {g.piezas.map((r) => (
           <li id={r.ids[0].toLowerCase()} class="flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-bosque/10 bg-white shadow-[var(--shadow-card)]">
             <div class="relative aspect-[4/3] overflow-hidden bg-bosque/5">
-              <Picture src={r.foto} alt={r.alt} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" pictureClass="absolute inset-0" class="h-full w-full object-cover" />
+              <Picture src={r.foto} alt={r.alt} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" pictureClass="absolute inset-0" class={r.fuente ? 'h-full w-full bg-white object-contain p-4' : 'h-full w-full object-cover'} />
+              {r.fuente && <span class="absolute bottom-3 left-3 rounded-full bg-bosque/80 px-3 py-1 text-xs font-semibold text-white">Imagen de referencia</span>}
             </div>
             <div class="flex flex-1 flex-col p-6">
               <p class="text-xs font-bold tracking-[.12em] text-medio uppercase">{r.equipo}</p>
@@ -95,6 +98,17 @@ const jsonLd = [
       </ul>
     </Section>
   ))}
+
+  {creditos.length > 0 && (
+    <section class="bg-white px-5 pb-16">
+      <div class="mx-auto max-w-6xl border-t border-bosque/10 pt-8 text-xs leading-relaxed text-bosque/60">
+        <p>Las imágenes marcadas como «Imagen de referencia» muestran el producto nuevo y vienen de tiendas en línea; la pieza que entregamos puede verse distinta. Fuentes:</p>
+        <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+          {creditos.map((r) => <li>{r.ids[0]}: <a href={r.fuente!.url} rel="noopener nofollow" target="_blank" class="underline">{r.fuente!.nombre}</a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <Section tone="bosque" width="narrow" center eyebrow="Reparación" title="¿Tu dron necesita algo más que una pieza?" lead="También diagnosticamos y reparamos drones agrícolas para que vuelvan a volar sin perder la temporada.">
     <div class="flex flex-wrap justify-center gap-3" data-reveal>

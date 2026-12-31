@@ -9,23 +9,25 @@
 // No escribas precio, estado ni cantidad hasta que estén confirmados: la página
 // dice «Precio a consultar» y la cotización va por WhatsApp.
 import type { ImageMetadata } from 'astro';
-import mg1p from '../assets/refacciones/agras-mg1p-armado.jpg';
+import mg1p from '../assets/refacciones/ref-agras-mg1p.jpg';
 import bateriasMg from '../assets/refacciones/baterias-mg-12000p.jpg';
-import chasisT30 from '../assets/refacciones/chasis-agras-t30.jpg';
-import brazosT30 from '../assets/refacciones/brazos-agras-t30.jpg';
-import motoresT30 from '../assets/refacciones/motores-agras-t30.jpg';
-import barrasT30 from '../assets/refacciones/barras-aspersion-t30.jpg';
+import chasisT30 from '../assets/refacciones/ref-chasis-agras-t30.jpg';
+import brazosT30 from '../assets/refacciones/ref-brazo-agras-t30.jpg';
+import motoresT30 from '../assets/refacciones/ref-motor-t30-10018.jpg';
+import barrasT30 from '../assets/refacciones/ref-lanza-aspersion-t30.jpg';
 import sobresT30 from '../assets/refacciones/sobres-dji-t30.jpg';
 import conectorT from '../assets/refacciones/conector-t-manguera.jpg';
 import conectorRecto from '../assets/refacciones/conector-recto-manguera.jpg';
-import bateriasTb47d from '../assets/refacciones/baterias-tb47d-panel-micasense.jpg';
-import helicesInspire from '../assets/refacciones/helices-inspire-1.jpg';
+import bateriasTb47d from '../assets/refacciones/ref-bateria-tb47d.jpg';
+import panelMicasense from '../assets/refacciones/ref-panel-micasense.jpg';
+import cargadorYuneec from '../assets/refacciones/ref-cargador-yuneec-sc3500-3.jpg';
+import helicesInspire from '../assets/refacciones/ref-helices-inspire-1.jpg';
 import cablesMicasense from '../assets/refacciones/cables-micasense.jpg';
 import skydroid from '../assets/refacciones/skydroid-s1-ecs.jpg';
 import cargadorGuidance from '../assets/refacciones/cargador-yuneec-guidance.jpg';
 import cableFpv from '../assets/refacciones/cable-dji-fpv.jpg';
 import cableXt60 from '../assets/refacciones/cable-xt60-banana.jpg';
-import conectoresXt90 from '../assets/refacciones/conectores-xt90.jpg';
+import conectoresXt90 from '../assets/refacciones/ref-conectores-xt90.jpg';
 import moduloPotencia from '../assets/refacciones/modulo-potencia-xt60.jpg';
 import tornilleria from '../assets/refacciones/tornilleria-metrica.jpg';
 
@@ -45,6 +47,8 @@ export interface Refaccion {
   foto: ImageMetadata;
   /** Texto alternativo de la foto. */
   alt: string;
+  /** Si la foto es de producto (no nuestra): tienda de donde viene. La ficha dice «Imagen de referencia». */
+  fuente?: { nombre: string; url: string };
   /** Baterías de litio: muestra el aviso de envío. */
   bateria?: boolean;
 }
@@ -64,26 +68,30 @@ export const refacciones: Refaccion[] = [
     nombre: 'Chasis del Agras T30 con brazos plegables',
     parte: 'Tubos de bastidor BC.AG.SS000406 (frontal) y BC.AG.SS000407 (trasero)',
     nota: 'Se vende por conjunto. Pregunta qué piezas incluye cada chasis.',
-    foto: chasisT30, alt: 'Chasis del DJI Agras T30 desarmados en el piso',
+    foto: chasisT30, alt: 'Tubo de aluminio del bastidor frontal del DJI Agras T30',
+    fuente: { nombre: 'Talos Drones', url: 'https://talosdrones.com/products/dji-agras-t30-front-frame-aluminum-tube' },
   },
   {
     ids: ['INV-0079'], grupo: 'agras-t30', equipo: 'DJI Agras T30',
     nombre: 'Brazos sueltos del Agras T30 (posiciones M1 a M6)',
     parte: 'BC.AG.SS000498 (M1/M4), 499 (M2), 500 (M3), 501 (M5), 502 (M6)',
     nota: 'Confirmamos la posición de cada brazo al cotizar.',
-    foto: brazosT30, alt: 'Brazos del DJI Agras T30 alineados en el piso',
+    foto: brazosT30, alt: 'Brazo M1 y M4 del DJI Agras T30',
+    fuente: { nombre: 'Talos Drones', url: 'https://talosdrones.com/products/dji-agras-t30-m1-m4-aircraft-arm-middle-front-and-middle-rear' },
   },
   {
     ids: ['INV-0080'], grupo: 'agras-t30', equipo: 'DJI Agras T30',
     nombre: 'Motor 10018 (77 KV) del Agras T30',
     parte: 'BC.AG.SS000381',
-    foto: motoresT30, alt: 'Chasis del Agras T30 con motores 10018 montados en los brazos',
+    foto: motoresT30, alt: 'Motor 10018 del DJI Agras T30',
+    fuente: { nombre: 'Talos Drones', url: 'https://talosdrones.com/products/dji-agras-t30-10018-motor' },
   },
   {
     ids: ['INV-0083'], grupo: 'agras-t30', equipo: 'DJI Agras T30',
     nombre: 'Barras de aspersión con manguera',
     parte: 'Lanzas de aspersión YC.JG.ZS001151, YC.JG.ZS001153 y YC.JG.ZS001154',
-    foto: barrasT30, alt: 'Chasis del Agras T30 con las barras de aspersión y sus mangueras',
+    foto: barrasT30, alt: 'Lanza de aspersión del DJI Agras T30 con sus componentes',
+    fuente: { nombre: 'United UAV', url: 'https://store.uniteduav.com/products/dji-agras-t30-m2-spray-lance-parts-accessories' },
   },
   {
     ids: ['INV-0008-A', 'INV-0008-B'], grupo: 'agras-t30', equipo: 'DJI Agras T30',
@@ -109,7 +117,8 @@ export const refacciones: Refaccion[] = [
     ids: ['INV-0089'], grupo: 'agras-mg1p', equipo: 'DJI Agras MG-1P',
     nombre: 'Dron Agras MG-1P armado, 8 rotores y tanque de 10 L',
     nota: 'Modelo por confirmar en la placa (MG-1P o MG-1S). Pregunta por su estado y si se vende completo o por piezas.',
-    foto: mg1p, alt: 'Dron DJI Agras MG-1P armado visto desde arriba',
+    foto: mg1p, alt: 'Dron DJI Agras MG-1P con baterías y cargador',
+    fuente: { nombre: 'Talos Drones', url: 'https://talosdrones.com/products/dji-agras-mg-1p-sprayer-drone-bundle' },
   },
   {
     ids: ['INV-0087'], grupo: 'agras-mg1p', equipo: 'DJI Agras MG-1P',
@@ -123,14 +132,16 @@ export const refacciones: Refaccion[] = [
     ids: ['INV-0084'], grupo: 'inspire-1', equipo: 'DJI Inspire 1',
     nombre: 'Batería inteligente TB47D (4500 mAh, 22.2 V, 99.9 Wh)',
     parte: 'TB47D',
-    foto: bateriasTb47d, alt: 'Caja con baterías inteligentes TB47D del Inspire 1', bateria: true,
+    foto: bateriasTb47d, alt: 'Batería inteligente DJI TB47D', bateria: true,
+    fuente: { nombre: 'DroneRove', url: 'https://dronerove.com/products/dji-631-matrice-100-tb47d-battery' },
   },
   {
     ids: ['INV-0060'], grupo: 'inspire-1', equipo: 'DJI Inspire 1',
     nombre: 'Kit de instalación de hélices de liberación rápida 1345s',
     parte: 'Inspire 1 Spare Part No. 53',
     nota: 'En su empaque DJI.',
-    foto: helicesInspire, alt: 'Kit de hélices 1345s del Inspire 1 en su empaque',
+    foto: helicesInspire, alt: 'Piezas del kit de instalación de hélices 1345s del Inspire 1',
+    fuente: { nombre: 'Dominion Drones', url: 'https://www.dominiondrones.com/products/inspire-1-part53-1345-propeller-installation-kits-2-pieces-cw-ccw' },
   },
 
   // Otros equipos
@@ -138,7 +149,8 @@ export const refacciones: Refaccion[] = [
     ids: ['INV-0086'], grupo: 'otros', equipo: 'MicaSense (RedEdge / Altum)',
     nombre: 'Panel de reflectancia calibrado MicaSense',
     parte: 'MicaSense Calibrated Reflectance Panel',
-    foto: bateriasTb47d, alt: 'Estuche del panel de reflectancia MicaSense junto a baterías',
+    foto: panelMicasense, alt: 'Panel de reflectancia calibrado MicaSense en su estuche',
+    fuente: { nombre: 'DSLRPros', url: 'https://www.dslrpros.com/products/micasense-calibrated-reflectance-panel-2' },
   },
   {
     ids: ['INV-0069'], grupo: 'otros', equipo: 'MicaSense (RedEdge / Altum)',
@@ -163,7 +175,8 @@ export const refacciones: Refaccion[] = [
     ids: ['INV-0074'], grupo: 'otros', equipo: 'Yuneec Typhoon Q500',
     nombre: 'Cargador SC3500-3 para baterías LiPo 3S',
     parte: 'YUNEEC SC3500-3',
-    foto: cargadorGuidance, alt: 'Cargador Yuneec SC3500-3 junto a soportes metálicos',
+    foto: cargadorYuneec, alt: 'Cargador Yuneec SC3500-3 para baterías LiPo 3S',
+    fuente: { nombre: 'Fumfie', url: 'https://fumfie.com/products/yuneec-q500-sc3500-3-3-5-a-dc-balancing-smart-charger' },
   },
   {
     ids: ['INV-0061'], grupo: 'otros', equipo: 'DJI (modelo por confirmar)',
@@ -181,7 +194,8 @@ export const refacciones: Refaccion[] = [
     ids: ['INV-0054'], grupo: 'generico', equipo: 'Genérico',
     nombre: 'Conectores XT90 con cables',
     parte: 'XT90 (Amass)',
-    foto: conectoresXt90, alt: 'Bolsa con conectores XT90',
+    foto: conectoresXt90, alt: 'Conector XT90 de Amass',
+    fuente: { nombre: 'Pyrodrone', url: 'https://pyrodrone.com/products/amass-xt90-connector-male' },
   },
   {
     ids: ['INV-0013'], grupo: 'generico', equipo: 'Genérico',

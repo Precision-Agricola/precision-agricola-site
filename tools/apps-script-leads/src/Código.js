@@ -613,7 +613,7 @@ function parsearResumen_(texto) {
 function calcularPuntaje_(d) {
   let p = 0;
 
-  const porRuta = { completa: 35, gradual: 25, mejoras: 25, litros: 10, campo: 5 };
+  const porRuta = { completa: 35, gradual: 25, mejoras: 25, litros: 10, campo: 5, informacion: 5 };
   p += porRuta[String(d.ruta).toLowerCase()] || 0;
 
   /* artesanal: ya propaga por su cuenta, asi que la intencion esta probada
@@ -973,7 +973,8 @@ function rutaDesdeIntencion_(texto) {
   const s = normalizar_(texto);
   if (/biofabrica|biorreactor|equipo/.test(s)) return 'completa';
   if (/litros/.test(s)) return 'litros';
-  if (/visita/.test(s)) return 'campo';
+  if (/visita/.test(s)) return 'campo';          // opción anterior al 31/12/2026
+  if (/informacion|cotizacion/.test(s)) return 'informacion';
   return '';
 }
 
@@ -988,7 +989,8 @@ function practicaDesdeRespuesta_(texto) {
 
 function etiquetaRuta_(r) {
   const m = { equipo:'Equipo', completa:'Biofábrica completa', gradual:'Entrada gradual', litros:'Litros terminados',
-              mejoras:'Mejoras a equipo propio', campo:'Diagnóstico en campo' };
+              mejoras:'Mejoras a equipo propio', campo:'Diagnóstico en campo',
+              informacion:'Información y cotización' };
   return m[String(r).toLowerCase()] || r || '';
 }
 

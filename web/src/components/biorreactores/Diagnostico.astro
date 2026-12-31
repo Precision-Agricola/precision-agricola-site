@@ -7,7 +7,8 @@ import logo from '../../assets/biorreactores/logo-pa.png';
 // origen dice de qué página vino el lead: viaja junto a «¿Qué deseas hacer?»
 // (entry.1073422398) como «| PÁGINA: <origen>» y como content_name del Lead de
 // Meta. El Apps Script lo pasa a la columna Origen. Los códigos no contienen
-// «biorreactor», «visita» ni «litros» para no confundir rutaDesdeIntencion_.
+// «biorreactor», «visita», «litros» ni «cotización» para no confundir
+// rutaDesdeIntencion_.
 interface Props {
   origen: 'landing' | 'kit';
 }
@@ -192,8 +193,8 @@ const { origen } = Astro.props;
       </legend>
       <div class="space-y-1.5">
         <label class="flex items-center gap-2 text-xs cursor-pointer" style="color:#2d4a3a">
-          <input type="radio" name="entry.1073422398" value="Programar una visita" class="form-radio" required>
-          Programar una visita
+          <input type="radio" name="entry.1073422398" value="Recibir información y cotización" class="form-radio" required>
+          Recibir información y cotización
         </label>
         <label class="flex items-center gap-2 text-xs cursor-pointer" style="color:#2d4a3a">
           <input type="radio" name="entry.1073422398" value="Adquirir una biofábrica" class="form-radio">

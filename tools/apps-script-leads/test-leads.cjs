@@ -166,3 +166,9 @@ test('sin correo configurado, el aviso no hace nada', () => {
   assert.doesNotThrow(() => ctx.avisarLead({ range: {} }));
   assert.throws(() => ctx.activarAvisoInmediato(), /AVISO_CORREO/);
 });
+test('la opción «Recibir información y cotización» tiene ruta propia y no se confunde con equipo', () => {
+  assert.equal(ctx.rutaDesdeIntencion_('Recibir información y cotización'), 'informacion');
+  assert.equal(ctx.etiquetaRuta_('informacion'), 'Información y cotización');
+  assert.equal(ctx.rutaDesdeIntencion_('Programar una visita'), 'campo');
+  assert.equal(ctx.rutaDesdeIntencion_('Adquirir una biofábrica'), 'completa');
+});

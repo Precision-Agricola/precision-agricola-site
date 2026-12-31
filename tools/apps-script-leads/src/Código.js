@@ -26,7 +26,15 @@ const CONFIG = {
   DIAS_MANTENIMIENTO: 180,
 
   // Cuántos días sin contactar antes de que un lead se marque como frío.
-  DIAS_LEAD_FRIO: 7
+  DIAS_LEAD_FRIO: 7,
+
+  // Correo que recibe un aviso en cuanto llega cada lead. Vacío = sin aviso.
+  // Después de llenarlo, ejecuta una vez «activarAvisoInmediato» (o el menú
+  // Biofábrica).
+  AVISO_CORREO: 'precisionagricolamx@gmail.com',
+
+  // Copias del aviso, separadas por comas. Vacío = sin copia.
+  AVISO_COPIA: ''
 };
 
 const HOJA_LEADS  = 'Leads';
@@ -61,6 +69,7 @@ function onOpen() {
     .addItem('Sincronizar leads', 'sincronizar')
     .addItem('Actualizar formato y reparar datos', 'mejorarHoja')
     .addItem('Marcar fila como venta', 'marcarVenta')
+    .addItem('Activar aviso inmediato por correo', 'activarAvisoInmediato')
     .addSeparator()
     .addItem('Borrar ventas duplicadas', 'limpiarVentasDuplicadas')
     .addSeparator()
@@ -607,7 +616,7 @@ function parsearResumen_(texto) {
 function calcularPuntaje_(d) {
   let p = 0;
 
-  const porRuta = { completa: 35, gradual: 25, mejoras: 25, litros: 10, campo: 5 };
+  const porRuta = { completa: 35, gradual: 25, mejoras: 25, litros: 10, campo: 5, informacion: 5 };
   p += porRuta[String(d.ruta).toLowerCase()] || 0;
 
   /* artesanal: ya propaga por su cuenta, asi que la intencion esta probada
@@ -631,6 +640,78 @@ function calcularPuntaje_(d) {
   if (d.financiamiento) p += 10;
 
   return Math.min(100, p);
+}
+
+/* ─────────────────── Aviso inmediato por lead ─────────────────── */
+
+/**
+ * Crea el activador que llama a avisarLead en cada respuesta nueva del
+ * formulario. Se ejecuta una vez a mano: pide permiso para enviar correo y
+ * para administrar activadores. Volver a ejecutarlo no duplica el activador.
+ */
+function activarAvisoInmediato() {
+  if (!String(CONFIG.AVISO_CORREO).trim()) {
+    throw new Error('Llena CONFIG.AVISO_CORREO antes de activar el aviso.');
+  }
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'avisarLead')
+    .forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('avisarLead')
+    .forSpreadsheet(CONFIG.ORIGEN_ID)
+    .onFormSubmit()
+    .create();
+  return 'Aviso activo: cada lead nuevo se enviará a ' + CONFIG.AVISO_CORREO;
+}
+
+/** Activador de envío del formulario: manda un correo con el lead ya leído.
+    No escribe en ninguna hoja; la sincronización sigue siendo manual. */
+function avisarLead(e) {
+  const para = String(CONFIG.AVISO_CORREO).trim();
+  if (!para || !e || !e.range) return;
+  try {
+    const hoja = e.range.getSheet();
+    const ancho = hoja.getLastColumn();
+    const encabezados = hoja.getRange(1, 1, 1, ancho).getValues()[0].map(h => String(h).trim());
+    const fila = hoja.getRange(e.range.getRow(), 1, 1, ancho).getValues()[0];
+    const lead = construirLead_(fila, encabezados, generarId_(fila, encabezados));
+    const aviso = construirAviso_(lead);
+    const correo = { to: para, subject: aviso.asunto, body: aviso.cuerpo };
+    const copia = String(CONFIG.AVISO_COPIA || '').trim();
+    if (copia) correo.cc = copia;
+    MailApp.sendEmail(correo);
+  } catch (err) {
+    // Un aviso fallido nunca debe afectar la respuesta: queda en la hoja.
+    console.error('avisarLead: ' + (err && err.message));
+  }
+}
+
+/** Asunto y cuerpo del aviso a partir de una fila en el orden de COLUMNAS_LEADS. */
+function construirAviso_(lead) {
+  const v = c => {
+    const x = lead[COLUMNAS_LEADS.indexOf(c)];
+    return x === undefined || x === null ? '' : String(x).trim();
+  };
+  const digitos = v('WhatsApp').replace(/\D/g, '');
+  const wa = digitos ? 'https://wa.me/' + (digitos.length === 10 ? '52' + digitos : digitos) : '';
+  const asunto = 'Lead nuevo · ' + (v('Prioridad') || 'Sin prioridad') + ' · ' +
+    (v('Nombre') || 'Sin nombre') + (v('Estado') ? ' · ' + v('Estado') : '');
+  const campos = [
+    ['Nombre', v('Nombre')],
+    ['WhatsApp', v('WhatsApp') + (wa ? '  ' + wa : '')],
+    ['Correo', v('Correo')],
+    ['Rancho o empresa', v('Rancho o empresa')],
+    ['Ubicación', [v('Ubicación'), v('Estado')].filter(String).join(', ')],
+    ['Cultivos', v('Cultivos')],
+    ['Superficie (ha)', v('Superficie (ha)')],
+    ['Práctica actual', v('Práctica actual')],
+    ['Ruta', v('Ruta')],
+    ['Puntaje', v('Puntaje') + (v('Prioridad') ? ' (' + v('Prioridad') + ')' : '')],
+    ['Origen', v('Origen')],
+    ['Notas', v('Notas')]
+  ].filter(c => c[1]);
+  const cuerpo = campos.map(c => c[0] + ': ' + c[1]).join('\n') +
+    '\n\nContesta hoy por WhatsApp. Para pasarlo a la pestaña Leads usa «Biofábrica → Sincronizar leads».';
+  return { asunto: asunto, cuerpo: cuerpo };
 }
 
 /* ─────────────────── Pasar un lead a venta ─────────────────── */
@@ -898,7 +979,8 @@ function rutaDesdeIntencion_(texto) {
   const s = normalizar_(texto);
   if (/biofabrica|biorreactor|equipo/.test(s)) return 'completa';
   if (/litros/.test(s)) return 'litros';
-  if (/visita/.test(s)) return 'campo';
+  if (/visita/.test(s)) return 'campo';          // opción anterior al 31/12/2026
+  if (/informacion|cotizacion/.test(s)) return 'informacion';
   return '';
 }
 
@@ -913,7 +995,8 @@ function practicaDesdeRespuesta_(texto) {
 
 function etiquetaRuta_(r) {
   const m = { equipo:'Equipo', completa:'Biofábrica completa', gradual:'Entrada gradual', litros:'Litros terminados',
-              mejoras:'Mejoras a equipo propio', campo:'Diagnóstico en campo' };
+              mejoras:'Mejoras a equipo propio', campo:'Diagnóstico en campo',
+              informacion:'Información y cotización' };
   return m[String(r).toLowerCase()] || r || '';
 }
 

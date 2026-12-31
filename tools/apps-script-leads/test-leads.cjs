@@ -151,3 +151,38 @@ test('la campaña del anuncio llega a Notas desde el formulario y desde el embud
   assert.match(embudo.Notas, /Campaña: utm_source=facebook, fbclid=xyz/);
   assert.doesNotMatch(lead('RUTA SOLICITADA: equipo | Superficie: 20 ha').Notas, /Campaña/);
 });
+test('el aviso inmediato arma asunto, enlace de WhatsApp y campaña', () => {
+  const fila = ['2026-12-31', 'Ejemplo ficticio', 'ejemplo@example.invalid', '33 0000 0000', 'Prueba', 'Zapopan, Jalisco', 'Berries', '25', '', 'Suelo', 'Quiero cotizar | PÁGINA: landing | CAMPAÑA: utm_source=meta, utm_campaign=biorreactores-dic'];
+  const h = ['Marca temporal', 'Nombre Completo', 'Correo', 'WhatsApp', 'Rancho', 'Ubicación', 'Cultivo Principal', 'Superficie total', 'Cuánto inviertes', 'principal problema', '¿Qué deseas hacer?'];
+  const aviso = ctx.construirAviso_(ctx.construirLead_(fila, h, 'prueba'));
+  assert.match(aviso.asunto, /^Lead nuevo · (Alta|Media|Baja) · Ejemplo ficticio · Jalisco$/);
+  assert.match(aviso.cuerpo, /https:\/\/wa\.me\/523300000000/);
+  assert.match(aviso.cuerpo, /Origen: Formulario \/biorreactores/);
+  assert.match(aviso.cuerpo, /Campaña: utm_source=meta, utm_campaign=biorreactores-dic/);
+  assert.doesNotMatch(aviso.cuerpo, /undefined/);
+});
+test('sin correo configurado, el aviso no hace nada', () => {
+  const antes = vm.runInContext('CONFIG.AVISO_CORREO', ctx);
+  vm.runInContext("CONFIG.AVISO_CORREO = ''", ctx);
+  assert.doesNotThrow(() => ctx.avisarLead({ range: {} }));
+  assert.throws(() => ctx.activarAvisoInmediato(), /AVISO_CORREO/);
+  vm.runInContext(`CONFIG.AVISO_CORREO = ${JSON.stringify(antes)}`, ctx);
+});
+test('el aviso va al correo principal con las copias configuradas', () => {
+  const enviados = [];
+  ctx.MailApp = { sendEmail: m => enviados.push(m) };
+  vm.runInContext("CONFIG.AVISO_COPIA = 'copia@example.invalid'", ctx);
+  const h = ['Marca temporal', 'Nombre Completo', 'Correo', 'WhatsApp'];
+  const fila = ['2026-12-31', 'Ejemplo ficticio', 'ejemplo@example.invalid', '3300000000'];
+  const hoja = { getLastColumn: () => 4, getRange: (r) => ({ getValues: () => [r === 1 ? h : fila] }) };
+  ctx.avisarLead({ range: { getSheet: () => hoja, getRow: () => 2 } });
+  assert.equal(enviados.length, 1);
+  assert.equal(enviados[0].to, 'precisionagricolamx@gmail.com');
+  assert.equal(enviados[0].cc, 'copia@example.invalid');
+});
+test('la opción «Recibir información y cotización» tiene ruta propia y no se confunde con equipo', () => {
+  assert.equal(ctx.rutaDesdeIntencion_('Recibir información y cotización'), 'informacion');
+  assert.equal(ctx.etiquetaRuta_('informacion'), 'Información y cotización');
+  assert.equal(ctx.rutaDesdeIntencion_('Programar una visita'), 'campo');
+  assert.equal(ctx.rutaDesdeIntencion_('Adquirir una biofábrica'), 'completa');
+});
